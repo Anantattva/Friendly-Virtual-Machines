@@ -179,13 +179,47 @@ All commands are variants of `IR`. The `ptr*` fields are **slot indices** into t
 
 Each benchmark checks two things. The VM must produce the same answer as Rust (enforced by `assert_eq!`), and the timings show what interpretation costs.
 
+Sample release benchmarks from my Termux (Redmi 15 5G):
+
 ```
 ++ Addition Benchmark ++
 == Max: 100 | Runs: 100 ==
-Total sum:          …
-Native Rust time:   …ns
-VM time:            …ns
-Gap (VM / Rust):    …x
+Total sum:          5050
+Native Rust time:   88ns
+VM time:            1120ns
+Gap (VM / Rust):    12.73x
+
+++ Addition Benchmark ++
+== Max: 100 | Runs: 1000 ==
+Total sum:          5050
+Native Rust time:   86ns
+VM time:            1131ns
+Gap (VM / Rust):    13.15x
+
+++ Addition Benchmark ++
+== Max: 1000 | Runs: 1000 ==
+Total sum:          500500
+Native Rust time:   868ns
+VM time:            10172ns
+Gap (VM / Rust):    11.72x
+
+== Fibonacci Index: 3 | Times: 10 ==
+Fib(3) = 2
+Rust average time: 5ns.
+VM average time: 317ns.
+Gap (VM / Rust): 63.4x.
+
+== Fibonacci Index: 10 | Times: 100 ==
+Fib(10) = 55
+Rust average time: 5ns.
+VM average time: 292ns.
+Gap (VM / Rust): 58.4x.
+
+== Fibonacci Index: 25 | Times: 1000 ==
+Fib(25) = 75025
+Rust average time: 13ns.
+VM average time: 586ns.
+Gap (VM / Rust): 45.076923x.
 ```
 
 > 📊 Timings depend on your CPU, compiler version, and power settings. Run `cargo run --release` on your own machine.
