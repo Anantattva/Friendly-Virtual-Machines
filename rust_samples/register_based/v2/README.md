@@ -254,17 +254,6 @@ This is an **experimental learning project**, and the following are deliberately
 
 ---
 
-## 🗺️ Roadmap
-
-- [ ] Binary encoding and decoder for the instruction set
-- [ ] A small assembler that reads `.s` files
-- [ ] Stack pointer support with `push` / `pop`
-- [ ] Byte-accurate addressing and scaled offsets
-- [ ] Machine faults instead of panics
-- [ ] A disassembler to print running programs
-
----
-
 ## 🙏 Philosophy
 
 Everything here is built from primitives. There are no borrowed frameworks, no external crates, and no hidden magic. The goal is to understand the machine by building it.
@@ -275,4 +264,5 @@ Everything here is built from primitives. There are no borrowed frameworks, no e
 
 *Built to learn how processors really work, one instruction at a time.*
 
+> ।। ॐ नमः शिवाय ।। 
 </div>
