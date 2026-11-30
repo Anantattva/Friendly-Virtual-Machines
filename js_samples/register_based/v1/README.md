@@ -1,102 +1,274 @@
-## File Structure
+<div align="center">
+
+# 🧮 A Register Machine in JavaScript
+
+### *31 BigInt registers · NZCV flags · Hand-assembled programs · Benchmarked against plain JS*
+
+<br/>
+
+![Language](https://img.shields.io/badge/language-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Runtime](https://img.shields.io/badge/runtime-Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-success?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-experimental-yellow?style=for-the-badge)
+
+<br/>
+
+*।। ॐ नमः शिवाय ।।*
+
+</div>
+
+---
+
+## ✨ What is this?
+
+This is a **register-based virtual machine written in plain JavaScript**, with **no dependencies**. It has 31 general-purpose 64-bit registers, a hardwired zero register, and the four condition flags (`N`, `Z`, `C`, `V`) that ARM64 uses. Programs are arrays of instruction objects, and the CPU executes them one at a time.
+
+It is the JavaScript port of the earlier Rust experiments, and it answers the same question: **how much does interpretation cost compared to running the same logic natively?** Each benchmark in `tests.js` solves a real problem on the VM and in ordinary JavaScript, checks that the answers match, and reports the slowdown.
+
+What the machine has:
+
+- **31 registers** (`x0`–`x30`), stored as `BigUint64Array`, so values are 64-bit unsigned with wrap-around
+- **A zero register** (`x31`, also called `xzr`) that always reads as `0` and ignores writes
+- **NZCV flags**, set by compare instructions using ARM's subtraction rules
+- **Arithmetic** (`Add`, `Sub`, `Mul`, `Div`, `Rem`) in register–immediate and register–register forms
+- **Six conditional branches** (`Beq`, `Bne`, `Blt`, `Ble`, `Bgt`, `Bge`), plus the unconditional `B`
+- **Byte memory** allocated at construction time (see [Known limitations](#%EF%B8%8F-known-limitations))
+
+> 🧭 Every instruction is a small class with an `execute(cpu)` method and a static `hex()` opcode, so the ISA reads like a spec.
+
+---
+
+## 🏗️ Architecture
+
 ```
-v1/src
-|— source.js   // the entry point
-|— state.js    // contains classes for CPU design
-|— cpu.js      // contains the actual CPU/VM
-|— isa.js      // contains bytecode
-|— tests.js    // contains tests functions with benchmarks
+┌────────────────────────────────────────────────────────────────┐
+│                             CPU                                │
+│                                                                │
+│   ┌────────────────────────────────┐   ┌──────────────────┐    │
+│   │         Registers              │   │      Flags       │    │
+│   │   x : BigUint64Array(31)       │   │   N  Z  C  V     │    │
+│   │   read(31) always returns 0n   │   │   booleans       │    │
+│   └────────────────────────────────┘   └──────────────────┘    │
+│                                                                │
+│   ┌────────────────────────────────┐   ┌──────────────────┐    │
+│   │         Memory                 │   │     State        │    │
+│   │   Uint8Array(size)             │   │   isRunning      │    │
+│   └────────────────────────────────┘   └──────────────────┘    │
+│                                                                │
+│   pc : number        sp : BigInt → number (see limitations)    │
+└────────────────────────────────────────────────────────────────┘
 ```
 
-## Run & Benchmarks
-Ensure you have a JS runtime like Node/Deno/Bun. Run it with:
-```node
+### Execution loop
+
+```mermaid
+flowchart LR
+    A[Read program at pc] --> B[Call instruction.execute]
+    B --> C{Did it change pc?}
+    C -- No --> D[pc++]
+    C -- Yes --> E[Keep the new pc]
+    D --> F{isRunning and pc < length?}
+    E --> F
+    F -- Yes --> A
+    F -- No --> G[Halt]
+```
+
+Branches write to `pc` directly, so the loop only advances `pc` when an instruction did not jump. Execution stops on `Exit`, or when `pc` runs past the end of the program.
+
+---
+
+## 📁 Project layout
+
+| File | Role |
+|------|------|
+| `isa.js` | **The instruction set.** One class per instruction, each with `execute(cpu)`, a static `run(cpu, …)` helper, and a static `hex()` opcode. |
+| `cpu.js` | **The CPU.** Owns memory, registers, flags, `pc`, `sp`, and state, and runs `executeProgram`. |
+| `state.js` | **Hardware state.** `Registers` (with the zero register), `Flags`, and `State`. |
+| `tests.js` | **Benchmarks.** Addition, Collatz, and prime-sum workloads, each checked against a plain JavaScript baseline. |
+| `source.js` | **Entry point.** Calls `runTests()`. |
+
+---
+
+## 🚀 Getting started
+
+### Prerequisites
+
+- **Node.js 16+** (for `BigInt` and `BigUint64Array`). Tested on Node 22.
+
+### Run it
+
+The files use ES module `import` syntax, so add a `package.json` with `"type": "module"` next to them, then run:
+
+```bash
+echo '{ "type": "module" }' > package.json
 node source.js
 ```
-These are the benchmarks taken from Node on mobile Termux
+
+> ⏱️ The full suite runs 12 benchmarks. Expect it to take a while, since the larger prime and addition workloads repeat many times.
+
+---
+
+## 🧠 Example: summing `1..=N`
+
+This is the addition benchmark from `tests.js`, written as instructions:
+
+```js
+const program = [
+  new ISA.Movi(0, 0),    // x0 = sum = 0
+  new ISA.Movi(1, max),  // x1 = N
+  new ISA.Movi(2, 0),    // x2 = i   = 0
+
+  new ISA.Addi(2, 2, 1), // loop: i += 1
+  new ISA.Addr(0, 0, 2), //       sum += i
+  new ISA.Cmpr(1, 2),    //       compare N with i
+  new ISA.Bne(3),        //       if i != N, loop
+
+  new ISA.Exit(),
+];
 ```
-++ || Addition Test || ++
-== Max: 100 | Times: 1 ==
-Sum: 5050
-JS time:         13541ns.
-VM time:         875469ns.
-Gap (VM / JS):   65x.
 
-++ || Addition Test || ++
-== Max: 200 | Times: 100 ==
-Sum: 20100
-JS time:         4815ns.
-VM time:         163831ns.
-Gap (VM / JS):   34x.
+The same loop as pseudocode:
 
-++ || Addition Test || ++
-== Max: 2000 | Times: 100 ==
-Sum: 2001000
-JS time:         7355ns.
-VM time:         550686ns.
-Gap (VM / JS):   75x.
+```text
+x0 = 0
+x1 = N
+x2 = 0
+loop:
+    x2 = x2 + 1
+    x0 = x0 + x2
+    flags = compare(x1, x2)
+    if x1 != x2 goto loop
+halt
+```
 
-++ || Addition Test || ++
-== Max: 3500 | Times: 250 ==
-Sum: 6126750
-JS time:         2792ns.
-VM time:         777401ns.
-Gap (VM / JS):   278x.
+---
 
-++ || Collatz Test || ++
-== Number: 5 | Times: 1 ==
-Steps: 5
-JS time:         132552ns.
-VM time:         433177ns.
-Gap (VM / JS):   3x.
+## 📜 Instruction set
 
+Opcodes are the values returned by each class's `hex()`. They are metadata only: nothing encodes or decodes them yet.
+
+### Moves and exit
+
+| Instruction | Opcode | Operation |
+|-------------|:------:|-----------|
+| `Exit` | `0x00` | Halt the machine |
+| `Movi(rd, imm)` | `0x01` | `rd ← imm` |
+| `Movr(rd, rn)` | `0x02` | `rd ← rn` |
+
+### Arithmetic
+
+| Instruction | Opcode | Operation |
+|-------------|:------:|-----------|
+| `Addi(rd, rn, imm)` | `0x03` | `rd ← rn + imm` |
+| `Addr(rd, rn, rm)` | `0x04` | `rd ← rn + rm` |
+| `Subi(rd, rn, imm)` | `0x05` | `rd ← rn − imm` |
+| `Subr(rd, rn, rm)` | `0x06` | `rd ← rn − rm` |
+| `Muli(rd, rn, imm)` | `0x07` | `rd ← rn × imm` |
+| `Mulr(rd, rn, rm)` | `0x08` | `rd ← rn × rm` ⚠️ see known issues |
+| `Divi(rd, rn, imm)` | `0x09` | `rd ← rn ÷ imm` |
+| `Divr(rd, rn, rm)` | `0x0A` | `rd ← rn ÷ rm` |
+| `Remi(rd, rn, imm)` | `0x0B` | `rd ← rn mod imm` |
+| `Remr(rd, rn, rm)` | `0x0C` | `rd ← rn mod rm` |
+
+### Compare
+
+Compare instructions compute `a − b`, throw the result away, and set the flags:
+
+| Instruction | Opcode | Compares |
+|-------------|:------:|----------|
+| `Cmpi(rn, imm)` | `0x0D` | `rn` with `imm` |
+| `Cmpr(rn, rm)` | `0x0E` | `rn` with `rm` |
+
+### Branches
+
+| Instruction | Opcode | Taken when |
+|-------------|:------:|------------|
+| `B(target)` | `0x0F` | always |
+| `Beq(target)` | `0x10` | `Z` |
+| `Bne(target)` | `0x11` | `!Z` |
+| `Blt(target)` | `0x12` | `N ≠ V` (signed less than) |
+| `Ble(target)` | `0x13` | `Z` or `N ≠ V` (signed less or equal) |
+| `Bgt(target)` | `0x14` | `!Z` and `N = V` (signed greater than) |
+| `Bge(target)` | `0x15` | `N = V` (signed greater or equal) |
+
+### Calls ⚠️
+
+| Instruction | Opcode | Intended operation |
+|-------------|:------:|--------------------|
+| `Bl(target)` | `0x16` | Save the return address in `sp`, then jump |
+| `Ret()` | `0x17` | Jump to the address in `sp` |
+
+These two do not work correctly yet. See [Known limitations](#%EF%B8%8F-known-limitations).
+
+---
+
+## 🚩 Flags
+
+`Cmpi` and `Cmpr` follow ARM's subtraction rules:
+
+| Flag | Set when |
+|:----:|----------|
+| **N** | The difference's top bit is 1 |
+| **Z** | The difference is 0 |
+| **C** | `a ≥ b` as unsigned values (no borrow) |
+| **V** | Signed overflow occurred during the subtraction |
+
+Signed branches compare `N` and `V`, so `Blt` and `Bge` give correct results even when the subtraction wraps. Only the compare instructions update flags. Arithmetic instructions leave them alone.
+
+---
+
+## 🧪 Benchmarks
+
+`tests.js` contains three workloads. Each one checks that the VM's answer matches the JavaScript baseline (using `console.assert`), then reports timings:
+
+| Workload | Parameters run by `runTests()` |
+|----------|--------------------------------|
+| **Addition** | `max` = 100, 200, 2000, 3500 |
+| **Collatz steps** | `num` = 5, 25, 70, 101 |
+| **Prime sum** | `index` = 10, 25, 50, 100 (sum of the first N primes) |
+
+Sample output format:
+
+```
 ++ || Collatz Test || ++
 == Number: 25 | Times: 100 ==
 Steps: 23
-JS time:         1544.79ns.
-VM time:         34097.92ns.
-Gap (VM / JS):   22x.
-
-++ || Collatz Test || ++
-== Number: 70 | Times: 100 ==
-Steps: 14
-JS time:         101.56ns.
-VM time:         10566.12ns.
-Gap (VM / JS):   104x.
-
-++ || Collatz Test || ++
-== Number: 101 | Times: 250 ==
-Steps: 25
-JS time:         87.5ns.
-VM time:         19457.9ns.
-Gap (VM / JS):   222x.
-
-++ || Prime Sum Test || ++
-== Index: 10 | Times: 1 ==
-Sum: 129
-JS time:         226615ns.
-VM time:         437083ns.
-Gap (VM / JS):   2x.
-
-++ || Prime Sum Test || ++
-== Index: 25 | Times: 100 ==
-Sum: 1060
-JS time:         11043.75ns.
-VM time:         374684.86ns.
-Gap (VM / JS):   34x.
-
-++ || Prime Sum Test || ++
-== Index: 50 | Times: 100 ==
-Sum: 5117
-JS time:         9788.54ns.
-VM time:         1175626.51ns.
-Gap (VM / JS):   120x.
-
-++ || Prime Sum Test || ++
-== Index: 100 | Times: 250 ==
-Sum: 24133
-JS time:         40361.04ns.
-VM time:         5226215.18ns.
-Gap (VM / JS):   129x.
+JS time:         …ns.
+VM time:         …ns.
+Gap (VM / JS):   …x.
 ```
 
+> 📊 **Read the gaps with care.** In one run on Node 22, the reported gap ranged from about 2× to over 300× between workloads, and it changed a lot from run to run. The small workloads run in nanoseconds to microseconds, where timer overhead and garbage collection dominate. Treat any single number as noisy, and run the suite several times before drawing conclusions.
+
+The VM timer wraps only `executeProgram`, not `reset()`. The JavaScript baseline is timed in aggregate across all repetitions, so the two sides are not measured the same way.
+
+---
+
+## ⚠️ Known limitations
+
+This is an **experimental learning project**, and several problems are known. The first two were confirmed by running the code.
+
+- **`Mulr` crashes when executed.** `Mulr.execute` refers to `rn`, which isn't defined in that scope, so it throws `ReferenceError: rn is not defined`. The fix is to use `this.rn`. The static `run` helper works, and no benchmark uses `Mulr`, so the suite passes.
+- **`Bl` and `Ret` don't return correctly.** `Bl.execute` sets `pc` to the target before computing `sp = pc + 1`, so the saved address is the target plus one, not the address after the call. `Ret` then jumps to that wrong address. A test program confirmed that the instruction after `Bl` never ran.
+- **`sp` changes type.** The constructor sets it to `BigInt(0)`, `reset()` sets it to the number `0`, and `Bl` stores a number. Mixing the two causes trouble if `sp` is ever used in arithmetic with BigInts.
+- **Division by zero throws.** `Divi` and `Divr` raise a `RangeError` when the divisor is zero.
+- **Memory is never used.** The `Uint8Array` exists, but no instruction loads or stores to it.
+- **Overflow wraps silently.** Register arithmetic wraps at 2⁶⁴ with no warning, while the JavaScript baselines use ordinary numbers and can lose precision on very large sums.
+- **`Subi.run` ignores the zero register.** It reads and writes the array directly instead of going through `read` and `write`. Passing register 31 makes `x[31]` `undefined`, which throws a `TypeError`. The instance `execute` path is not affected.
+- **Assertions only log.** `console.assert` prints a message on a mismatch but does not stop the run, so check the output for `Assertion failed`.
+- **No assembler or parser.** Programs are written as arrays of constructor calls, with jump targets computed by hand.
+
+---
+
+## 🙏 Philosophy
+
+Everything here is built from primitives. There are no libraries, no frameworks, and no hidden runtime tricks beyond the language itself. The aim is to see exactly what a register machine costs, and why, by building one.
+
+---
+
+<div align="center">
+
+*Registers in, flags out, one instruction at a time.*
+
+> ।। ॐ नमः शिवाय ।। 
+</div>
