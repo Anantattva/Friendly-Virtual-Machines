@@ -9,7 +9,7 @@ export class CPU {
     this.registers = new Registers();
     this.flags = new Flags();
     this.pc = 0;          // program counter
-    this.sp = BigInt(0);  // stack pointer
+    this.sp = 0;          // stack pointer
     this.state = new State();
   }
 
