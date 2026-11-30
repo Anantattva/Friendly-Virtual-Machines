@@ -198,12 +198,26 @@ Branches compare **full 64-bit register values**, and they are unsigned. The `cd
 
 `tests.rs` checks two things. First, the VM must compute the same answer as Rust, which is enforced by an `assert_eq!`. Second, it measures the cost of interpretation.
 
-Each benchmark runs the workload many times, resets the VM between runs, and averages the timings:
+Each benchmark runs the workload many times, resets the VM between runs, and averages the timings.
+
+Sample benchmarks from my device's Termux (Redmi 15 5G):
 
 ```
 == Sum upto 100 across 100 runs ==
-Rust time: …ns | VM time: …ns
-Gap VM / Rust: …x.
+Rust time: 84ns | VM time: 1327ns
+Gap VM / Rust: 15x.
+
+== Sum upto 1000 across 1000 runs ==
+Rust time: 829ns | VM time: 14148ns
+Gap VM / Rust: 17x.
+
+== Pell benchmark for 5 across 100 runs ==
+Rust time: 17ns | VM time: 161ns
+Gap VM / Rust: 9x.
+
+== Pell benchmark for 12 across 1000 runs ==
+Rust time: 88ns | VM time: 341ns
+Gap VM / Rust: 3x.
 ```
 
 > 📊 Timings depend on your CPU, compiler version, and power settings. Run `cargo run --release` on your own machine to get numbers that mean something for you.
