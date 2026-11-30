@@ -206,9 +206,28 @@ Sample release benchmarks from my device's Termux (Redmi 15 5G):
 ++ Addition Benchmark ++
 == Max: 100 | Runs: 100 ==
 Total sum:          5050
-Native Rust time:   …ns
-VM time:            …ns
-Gap (VM / Rust):    …x
+Native Rust time:   91ns
+VM time:            3389ns
+Gap (VM / Rust):    37.24x
+
+++ Addition Benchmark ++
+== Max: 1000 | Runs: 1000 ==
+Total sum:          500500
+Native Rust time:   889ns
+VM time:            33728ns
+Gap (VM / Rust):    37.94x
+
+== Fibonacci Index: 10 | Times: 100 ==
+Fib(10) =            55
+Rust average time:   5ns.
+VM average time:     535ns.
+Gap (VM / Rust):     107.00x.
+
+== Fibonacci Index: 25 | Times: 100 ==
+Fib(25) =            75025
+Rust average time:   14ns.
+VM average time:     1398ns.
+Gap (VM / Rust):     99.86x.
 ```
 
 > 📊 Timings depend on your CPU, compiler version, and power settings. Run `cargo run --release` on your own machine.
