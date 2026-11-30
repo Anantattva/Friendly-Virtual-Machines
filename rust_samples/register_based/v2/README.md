@@ -96,16 +96,11 @@ Branches and `ret` write directly to `pc`, so the loop only advances `pc` when a
 
 ### Build and run
 
-The uploaded files are the source modules, so wrap them in a standard Cargo project:
+Run with Cargo as:
 
 ```bash
-cargo new vm
-cd vm
-# copy cpu.rs, cpu_design.rs, isa.rs, main.rs and tests.rs into src/
 cargo run --release
 ```
-
-> ⚠️ Always benchmark with `--release`. Debug builds distort the numbers badly.
 
 The benchmark suite runs two workloads, each comparing the VM against native Rust:
 
