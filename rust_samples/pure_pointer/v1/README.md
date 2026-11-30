@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 FVM Rust PurePointer V1
+## FVM Rust Pure Pointer V1
 
 ### *Typed memory slots · Pointer-style IR · No registers · Benchmarked against native Rust*
 
