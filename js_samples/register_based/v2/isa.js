@@ -2,6 +2,14 @@
 // ।। ॐ नमः शिवाय ।। \\
 // @date_start 19th November, 2026
 
+// @helper_function
+// throws error, with a clean error message
+// and halts execution
+function throwError(message, vm) {
+  console.error(message);
+  vm.state.isRunning = false;
+}
+
 /**
  * inst 0x00
  * ++ expected structure:
@@ -69,7 +77,7 @@ export function cali(vm, program) {
     case 3: value = valueRM * imm; break;
     case 4: value = valueRM / imm; break;
     case 5: value = valueRM % imm; break;
-    default: console.error(`VMError::OperationCodeError: Invalid token at cali: ${op}.`);
+    default: throwError(`VMError::OperationCodeError: Invalid token at cali: ${op}.`, vm);
   }
   vm.registers.write(rd, value);
   vm.pc += 5;
@@ -92,7 +100,7 @@ export function calr(vm, program) {
     case 3: value = valueRM * valueRN; break;
     case 4: value = valueRM / valueRN; break;
     case 5: value = valueRM % valueRN; break;
-    default: console.error(`VMError::OperationCodeError: Invalid token at calr: ${op}.`);
+    default: throwError(`VMError::OperationCodeError: Invalid token at calr: ${op}.`, vm);
   }
   vm.registers.write(rd, value);
   vm.pc += 5;
@@ -145,7 +153,7 @@ export function bcri(vm, program) {
     case 4: isTrue = valueRM < imm;   break;
     case 5: isTrue = valueRM >= imm;  break;
     case 6: isTrue = valueRM <= imm;  break;
-    default: console.error(`VMError::ConditionCodeError: invalid condition code found at 'bcri': ${cd}!`);
+    default: throwError(`VMError::ConditionCodeError: invalid condition code found at 'bcri': ${cd}!`, vm);
   }
   if (isTrue) {
     vm.pc = ta;
@@ -172,7 +180,7 @@ export function bcrr(vm, program) {
     case 4: isTrue = valueRM < valueRN; break;
     case 5: isTrue = valueRM >= valueRN; break;
     case 6: isTrue = valueRM <= valueRN; break;
-    default: console.error(`VMError::ConditionCodeError: invalid condition code found at 'bcrr': ${cd}!`);
+    default: throwError(`VMError::ConditionCodeError: invalid condition code found at 'bcrr': ${cd}!`, vm);
   }
   if (isTrue) {
     vm.pc = ta;
@@ -202,4 +210,3 @@ export const dispatchTable = [
   bcri,
   bcrr
 ];
-
