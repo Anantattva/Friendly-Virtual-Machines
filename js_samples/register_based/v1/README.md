@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧮 A Register Machine in JavaScript
+## FVM JS Registers V1
 
 ### *31 BigInt registers · NZCV flags · Hand-assembled programs · Benchmarked against plain JS*
 
@@ -227,15 +227,93 @@ Signed branches compare `N` and `V`, so `Blt` and `Bge` give correct results eve
 | **Collatz steps** | `num` = 5, 25, 70, 101 |
 | **Prime sum** | `index` = 10, 25, 50, 100 (sum of the first N primes) |
 
-Sample output format:
+Sample benchmarks from my device's Termux (Redmi 15 5G):
 
+**Node**
 ```
+++ || Addition Test || ++
+== Max: 100 | Times: 1 ==
+Sum: 5050
+JS time:         15157ns.
+VM time:         917083ns.
+Gap (VM / JS):   61x.
+
+++ || Addition Test || ++
+== Max: 200 | Times: 100 ==
+Sum: 20100
+JS time:         6416ns.
+VM time:         270440ns.
+Gap (VM / JS):   42x.
+
+++ || Addition Test || ++
+== Max: 2000 | Times: 100 ==
+Sum: 2001000
+JS time:         7629ns.
+VM time:         522604ns.
+Gap (VM / JS):   69x.
+
+++ || Addition Test || ++
+== Max: 3500 | Times: 250 ==
+Sum: 6126750
+JS time:         2786ns.
+VM time:         749583ns.
+Gap (VM / JS):   269x.
+
+++ || Collatz Test || ++
+== Number: 5 | Times: 1 ==
+Steps: 5
+JS time:         123333ns.
+VM time:         417188ns.
+Gap (VM / JS):   3x.
+
 ++ || Collatz Test || ++
 == Number: 25 | Times: 100 ==
 Steps: 23
-JS time:         …ns.
-VM time:         …ns.
-Gap (VM / JS):   …x.
+JS time:         1629.69ns.
+VM time:         27930.71ns.
+Gap (VM / JS):   17x.
+
+++ || Collatz Test || ++
+== Number: 70 | Times: 100 ==
+Steps: 14
+JS time:         97.92ns.
+VM time:         10667.7ns.
+Gap (VM / JS):   109x.
+
+++ || Collatz Test || ++
+== Number: 101 | Times: 250 ==
+Steps: 25
+JS time:         93.332ns.
+VM time:         19257.492ns.
+Gap (VM / JS):   206x.
+
+++ || Prime Sum Test || ++
+== Index: 10 | Times: 1 ==
+Sum: 129
+JS time:         277552ns.
+VM time:         401979ns.
+Gap (VM / JS):   1x.
+
+++ || Prime Sum Test || ++
+== Index: 25 | Times: 100 ==
+Sum: 1060
+JS time:         25147.4ns.
+VM time:         361983.28ns.
+Gap (VM / JS):   14x.
+
+++ || Prime Sum Test || ++
+== Index: 50 | Times: 100 ==
+Sum: 5117
+JS time:         9757.82ns.
+VM time:         1265655.21ns.
+Gap (VM / JS):   130x.
+
+++ || Prime Sum Test || ++
+== Index: 100 | Times: 250 ==
+Sum: 24133
+JS time:         40347.084ns.
+VM time:         5671841.66ns.
+Gap (VM / JS):   141x.
 ```
 
 > 📊 **Read the gaps with care.** In one run on Node 22, the reported gap ranged from about 2× to over 300× between workloads, and it changed a lot from run to run. The small workloads run in nanoseconds to microseconds, where timer overhead and garbage collection dominate. Treat any single number as noisy, and run the suite several times before drawing conclusions.
@@ -248,13 +326,10 @@ The VM timer wraps only `executeProgram`, not `reset()`. The JavaScript baseline
 
 This is an **experimental learning project**, and several problems are known. The first two were confirmed by running the code.
 
-- **`Mulr` crashes when executed.** `Mulr.execute` refers to `rn`, which isn't defined in that scope, so it throws `ReferenceError: rn is not defined`. The fix is to use `this.rn`. The static `run` helper works, and no benchmark uses `Mulr`, so the suite passes.
-- **`Bl` and `Ret` don't return correctly.** `Bl.execute` sets `pc` to the target before computing `sp = pc + 1`, so the saved address is the target plus one, not the address after the call. `Ret` then jumps to that wrong address. A test program confirmed that the instruction after `Bl` never ran.
 - **`sp` changes type.** The constructor sets it to `BigInt(0)`, `reset()` sets it to the number `0`, and `Bl` stores a number. Mixing the two causes trouble if `sp` is ever used in arithmetic with BigInts.
 - **Division by zero throws.** `Divi` and `Divr` raise a `RangeError` when the divisor is zero.
 - **Memory is never used.** The `Uint8Array` exists, but no instruction loads or stores to it.
 - **Overflow wraps silently.** Register arithmetic wraps at 2⁶⁴ with no warning, while the JavaScript baselines use ordinary numbers and can lose precision on very large sums.
-- **`Subi.run` ignores the zero register.** It reads and writes the array directly instead of going through `read` and `write`. Passing register 31 makes `x[31]` `undefined`, which throws a `TypeError`. The instance `execute` path is not affected.
 - **Assertions only log.** `console.assert` prints a message on a mismatch but does not stop the run, so check the output for `Assertion failed`.
 - **No assembler or parser.** Programs are written as arrays of constructor calls, with jump targets computed by hand.
 
