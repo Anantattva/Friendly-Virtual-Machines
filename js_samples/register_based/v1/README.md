@@ -316,9 +316,94 @@ VM time:         5671841.66ns.
 Gap (VM / JS):   141x.
 ```
 
-> 📊 **Read the gaps with care.** In one run on Node 22, the reported gap ranged from about 2× to over 300× between workloads, and it changed a lot from run to run. The small workloads run in nanoseconds to microseconds, where timer overhead and garbage collection dominate. Treat any single number as noisy, and run the suite several times before drawing conclusions.
+**Bun**
+```
+++ || Addition Test || ++
+== Max: 100 | Times: 1 ==
+Sum: 5050
+JS time:         10990ns.
+VM time:         1320157ns.
+Gap (VM / JS):   120x.
 
-The VM timer wraps only `executeProgram`, not `reset()`. The JavaScript baseline is timed in aggregate across all repetitions, so the two sides are not measured the same way.
+++ || Addition Test || ++
+== Max: 200 | Times: 100 ==
+Sum: 20100
+JS time:         18646ns.
+VM time:         441865ns.
+Gap (VM / JS):   24x.
+
+++ || Addition Test || ++
+== Max: 2000 | Times: 100 ==
+Sum: 2001000
+JS time:         9278ns.
+VM time:         1055106ns.
+Gap (VM / JS):   114x.
+
+++ || Addition Test || ++
+== Max: 3500 | Times: 250 ==
+Sum: 6126750
+JS time:         8853ns.
+VM time:         1639676ns.
+Gap (VM / JS):   185x.
+
+++ || Collatz Test || ++
+== Number: 5 | Times: 1 ==
+Steps: 5
+JS time:         109219ns.
+VM time:         499271ns.
+Gap (VM / JS):   5x.
+
+++ || Collatz Test || ++
+== Number: 25 | Times: 100 ==
+Steps: 23
+JS time:         2724.48ns.
+VM time:         43248.98ns.
+Gap (VM / JS):   16x.
+
+++ || Collatz Test || ++
+== Number: 70 | Times: 100 ==
+Steps: 14
+JS time:         151.04ns.
+VM time:         14007.75ns.
+Gap (VM / JS):   93x.
+
+++ || Collatz Test || ++
+== Number: 101 | Times: 250 ==
+Steps: 25
+JS time:         427.084ns.
+VM time:         21644.184ns.
+Gap (VM / JS):   51x.
+
+++ || Prime Sum Test || ++
+== Index: 10 | Times: 1 ==
+Sum: 129
+JS time:         126302ns.
+VM time:         229375ns.
+Gap (VM / JS):   2x.
+
+++ || Prime Sum Test || ++
+== Index: 25 | Times: 100 ==
+Sum: 1060
+JS time:         16982.29ns.
+VM time:         543417.75ns.
+Gap (VM / JS):   32x.
+
+++ || Prime Sum Test || ++
+== Index: 50 | Times: 100 ==
+Sum: 5117
+JS time:         10302.09ns.
+VM time:         2151832.27ns.
+Gap (VM / JS):   209x.
+
+++ || Prime Sum Test || ++
+== Index: 100 | Times: 250 ==
+Sum: 24133
+JS time:         39631.252ns.
+VM time:         9808383.116ns.
+Gap (VM / JS):   247x.
+```
+
+> 📊 **Read the gaps with care.** The runs show extreme variance due to GC pauses, runtime overhead & JIT interferences. Treat any single number as noisy, and run the suite several times before drawing conclusions.
 
 ---
 
