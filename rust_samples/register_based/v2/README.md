@@ -228,12 +228,33 @@ The signed branches (`bgt`, `blt`, `bge`, `ble`) compare `N` and `V`. That is th
 
 `tests.rs` measures how far the interpreter lags behind native code. Each workload runs `times` iterations, resets the VM between runs, and reports averages.
 
-Every run prints:
+Release run on my device looks like (tested with Termux on Redmi 15 5G):
 
 ```
+Average time for Rust to add upto 100 across 1000 runs: 259ns.
 Sum upto 100 by my VM: 5050.
-Average time for my VM to add upto 100 across 1000 runs: …ns.
-Gap between my VM & Rust: …x.
+Average time for my VM to add upto 100 across 1000 runs: 1862ns.
+Gap between my VM & Rust: 7.1891891891891895x.
+Rust cube sum upto 5: 225.
+Average Rust time across 1000 runs: 67ns.
+VM cube sum upto 5: 225.
+Average VM time across 1000 runs: 208ns.
+Gap between my VM & Rust: 3.1044776119402986x
+Rust cube sum upto 10: 3025.
+Average Rust time across 1000 runs: 86ns.
+VM cube sum upto 10: 3025.
+Average VM time across 1000 runs: 351ns.
+Gap between my VM & Rust: 4.0813953488372094x
+Rust cube sum upto 20: 44100.
+Average Rust time across 1000 runs: 119ns.
+VM cube sum upto 20: 44100.
+Average VM time across 1000 runs: 639ns.
+Gap between my VM & Rust: 5.369747899159663x
+Rust cube sum upto 100: 25502500.
+Average Rust time across 1000 runs: 407ns.
+VM cube sum upto 100: 25502500.
+Average VM time across 1000 runs: 2945ns.
+Gap between my VM & Rust: 7.235872235872236x
 ```
 
 > 📊 Timings depend heavily on your CPU, compiler version, and whether you're on battery power. Run `cargo run --release` on your own machine to get numbers that mean something for you.
