@@ -233,7 +233,6 @@ This is an **experimental learning project**. Some of the gaps below are deliber
 - **Unsigned comparisons only.** Because registers are `u64` and branches compare them directly, `>` and `<` are unsigned. Signed comparisons would need a separate condition.
 - **Unchecked arithmetic.** Plain `+`, `-`, and `*` wrap silently in release builds and panic in debug builds. Use `--release` for benchmarks and be aware of this in debug runs.
 - **Division by zero panics.** `Div` and `Rem` panic when the divisor is zero.
-- **Benchmark asymmetry in Pell.** The Rust baseline calls `pell(max)` inside a loop of `max` iterations, while the VM runs its program once per run. The Rust side therefore does more work than the VM side, which makes the reported gap smaller than the true interpretation cost. Fixing the baseline is a good next step.
 - **Single shared stack.** `Call` and `Return` share one stack with no frames, and the `sp` field is unused.
 - **No assembler or parser.** Programs are written by hand as `vec![...]`.
 
