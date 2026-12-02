@@ -1,4 +1,4 @@
-# ⚡ D Register-based VM V1
+## ⚡ FVM D Register V1
 
 A lightweight, high-performance register-based virtual machine, custom assembler, and interpreter written from scratch in **D**, designed and executed entirely inside **Termux**. 
 
