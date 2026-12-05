@@ -1,0 +1,8 @@
+# // ॐ श्री गणेशाय नम \\
+# // ।। ॐ नमः शिवाय ।। \\
+# // @date_start 3nd December 2026
+
+[package]
+name = "fvm-rust-tree-walker-v1"
+version = "0.1.0"
+edition = "2024"
