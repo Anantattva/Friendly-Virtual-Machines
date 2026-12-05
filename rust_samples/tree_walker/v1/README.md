@@ -270,16 +270,72 @@ Each benchmark runs the same algorithm twice:
 1. **Rust baseline.** A native function with `black_box` on its inputs and operations, so the compiler can't fold the work away.
 2. **AST interpreter.** The hand-built program, executed through `execute_block` against a shared `Environment`.
 
-Each run prints the results from both sides and the gap:
+Each run prints the results from both sides and the gap. Release benchmarks from android Termux (Redmi 15 5G, Snapdragon 6S Gen 3):
 
 ```
+++ Factorial Test ++
+++ Number: 5 | Times: 10 ++
+Rust Result:        120
+AST Result:         Ok(Continue)
+Rust Average Time:  31ns
+AST Average Time:   6130ns
+Gap (AST / Rust):   197.74x
+
+++ Factorial Test ++
+++ Number: 12 | Times: 10 ++
+Rust Result:        479001600
+AST Result:         Ok(Continue)
+Rust Average Time:  52ns
+AST Average Time:   3953ns
+Gap (AST / Rust):   76.02x
+
+++ Addition Test ++
+++ Number: 100 | Times: 10 ++
+Rust Result:        5050
+AST Result:         Ok(Continue)
+Rust Average Time:  125ns
+AST Average Time:   30666ns
+Gap (AST / Rust):   245.33x
+
+++ Addition Test ++
+++ Number: 1000 | Times: 10 ++
+Rust Result:        500500
+AST Result:         Ok(Continue)
+Rust Average Time:  880ns
+AST Average Time:   336447ns
+Gap (AST / Rust):   382.33x
+
+++ Collatz Test ++
+++ Number: 1000 | Times: 10 ++
+Rust Result:        111
+AST Result:         Ok(Continue)
+Rust Average Time:  349ns
+AST Average Time:   48651ns
+Gap (AST / Rust):   139.40x
+
+++ Collatz Test ++
+++ Number: 101 | Times: 10 ++
+Rust Result:        25
+AST Result:         Ok(Continue)
+Rust Average Time:  104ns
+AST Average Time:   11046ns
+Gap (AST / Rust):   106.21x
+
+++ Fibonacci Test ++
+++ Number: 5 | Times: 10 ++
+Rust Result:        5
+AST Result:         Ok(Continue)
+Rust Average Time:  57ns
+AST Average Time:   18567ns
+Gap (AST / Rust):   325.74x
+
 ++ Fibonacci Test ++
 ++ Number: 10 | Times: 10 ++
 Rust Result:        55
 AST Result:         Ok(Continue)
-Rust Average Time:  …ns
-AST Average Time:   …ns
-Gap (AST / Rust):   …x
+Rust Average Time:  348ns
+AST Average Time:   116380ns
+Gap (AST / Rust):   334.43x
 ```
 
 > 📊 Timings depend on your CPU, compiler version, and power settings. Run `cargo run --release` on your own machine.
@@ -294,7 +350,7 @@ Gap (AST / Rust):   …x
 
 ## ⚠️ Known limitations
 
-This is an **experimental learning project**, and several problems are known.
+This is an **experimental learning project**, and several problems are known. Few are even deliberate to serve minimalism & learning purpose.
 
 - **Functions use dynamic scope.** `call_function` pushes the callee's scope on top of the caller's, so `get` searches the caller's variables too. In this program, `g` returns `1` instead of raising an error:
 
@@ -305,15 +361,14 @@ This is an **experimental learning project**, and several problems are known.
   ```
 
   Lexical scope would require each function to capture its defining environment, which is the closure problem below.
-- **A failed argument leaks a scope.** `call_function` pushes the callee's scope before it checks the evaluated arguments. If one of them failed, the `?` returns early without `pop_scope`, leaving the environment corrupted. Checking the results before the push would fix it.
 - **Integer division and remainder by zero panic.** `a / b` and `a % b` on `i64` panic when `b` is zero, instead of returning an `Error`. Overflow on `+`, `-`, and `*` panics in debug builds and wraps in release builds.
 - **`Value::Function` prints its whole body.** `print` uses `Debug` formatting, and `FunctionData` derives it, so printing a function dumps its entire AST.
 - **Declaring a function copies its body.** `FunctionDeclaration` calls `body.clone()`, so every execution of a declaration deep-copies the statements. Calls are cheap, but declarations are not.
 - **`is_truthy` returns a `Result` it never fails with.** The `Result` should be dropped from its signature.
 - **Errors carry no location.** `Error` holds only a message, so you can't tell which line or expression caused a failure.
 - **No closures.** A function can't capture the variables around it, which follows from the dynamic-scope limitation above.
-- **No lexer or parser.** Programs are built by hand as nested `Box`ed enums.
-- **Missing language features:** strings, arrays, `for`, `break`, `continue`, and any notion of constants or mutability.
+- **No lexer or parser. (deliberate)** Programs are built by hand as nested `Box`ed enums.
+- **Missing language features: (deliberate)** strings, arrays, `for`, `break`, `continue`, and any notion of constants or mutability.
 
 ---
 
