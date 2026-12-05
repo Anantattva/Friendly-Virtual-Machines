@@ -227,48 +227,35 @@ pub fn execute_block<'life>(stmts: &[Statement<'life>], env: &mut Environment<'l
 // @helper_function
 // handles function calls
 pub fn call_function<'life>(name: &str, inputs: &[Expression<'life>], env: &mut Environment<'life>) -> Result<Value<'life>, Error> {
-  // << get function >> \\
-  let func = env.get(name)?;
-
-  // << check if exists >> \\
-  let func_data = match func {
+  let func_data = match env.get(name)? {
     Value::Function(data) => data,
     _ => return Err(Error::UndefinedError(format!("'{}' is not a function!", name))),
   };
 
-  // << check inputs length >> \\
-  let inputs_length = inputs.len();
-  let params_length = func_data.arguments.len();
-  if inputs_length != params_length {
-    // << @safety: clean up a failed function's scope >> \\
-    env.pop_scope();
-    return Err(Error::InvalidFunctionInputsError(format!("Expected {} inputs, got {}!", params_length, inputs_length)));
+  if inputs.len() != func_data.arguments.len() {
+    return Err(Error::InvalidFunctionInputsError(format!(
+      "Expected {} inputs, got {}!", func_data.arguments.len(), inputs.len()
+    )));
   }
 
-  // << evaluate arguments in caller's scope BEFORE pushing to function's scope >> \\
-  let evaluated_args = inputs
+  // Evaluate every argument in the caller's scope first. The first error
+  // short-circuits, and no scope has been pushed yet, so nothing can leak.
+  let args: Vec<Value<'life>> = inputs
     .iter()
-    .map(|arg_expr| execute_expression(arg_expr, env))
-    .collect::<Vec<_>>();
+    .map(|e| execute_expression(e, env))
+    .collect::<Result<_, _>>()?;
 
-  // << NOW push scope >> \\
   env.push_scope();
-  for (param_name, arg_val) in func_data.arguments.iter().zip(evaluated_args.into_iter()) {
-    // << @safety: clean up a failed function's scope >> \\
-    if let Err(_) = arg_val {
-      env.pop_scope();
-    }
-    env.define(param_name, arg_val?);
+  for (param, val) in func_data.arguments.iter().zip(args) {
+    env.define(param, val);
   }
 
-  let flow_result = execute_block(&func_data.body, env);
-  let output_result = match flow_result {
+  let output = match execute_block(&func_data.body, env) {
     Ok(Flow::Return(val)) => Ok(val),
     Ok(Flow::Continue) => Ok(Value::Shunya),
-    Err(error) => Err(error),
+    Err(e) => Err(e),
   };
 
-  // << NOW pop scope & return result >> \\
   env.pop_scope();
-  output_result
+  output
 }
