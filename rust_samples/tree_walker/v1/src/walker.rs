@@ -119,13 +119,13 @@ pub fn execute_expression<'life>(expr: &Expression<'life>, env: &mut Environment
 // returns false for Zero-Numbers/False/Shunya
 // true for everything else
 
-pub fn is_truthy(val: &Value) -> Result<bool, Error> {
+pub fn is_truthy(val: &Value) -> bool {
   match val {
-    Value::Bool(b) => Ok(*b),
-    Value::Int(n) => Ok(*n != 0),
-    Value::Float(f) => Ok(*f != 0.0),
-    Value::Shunya => Ok(false),
-    Value::Function { .. } => Ok(true),
+    Value::Bool(b) => *b,
+    Value::Int(n) => *n != 0,
+    Value::Float(f) => *f != 0.0,
+    Value::Shunya => false,
+    Value::Function { .. } => true,
   }
 }
 
@@ -146,14 +146,14 @@ pub fn execute_statement<'life>(stmt: &Statement<'life>, env: &mut Environment<'
       Ok(Flow::Continue)
     },
     Statement::If { condition, then_branch } => {
-      let is_true = is_truthy(&execute_expression(condition, env)?)?;
+      let is_true = is_truthy(&execute_expression(condition, env)?);
       if is_true {
         return execute_block(then_branch, env);
       }
       Ok(Flow::Continue)
     },
     Statement::IfElse { condition, then_branch, else_branch } => {
-      let is_true = is_truthy(&execute_expression(condition, env)?)?;
+      let is_true = is_truthy(&execute_expression(condition, env)?);
       if is_true {
         return execute_block(then_branch, env);
       } else {
@@ -161,7 +161,7 @@ pub fn execute_statement<'life>(stmt: &Statement<'life>, env: &mut Environment<'
       }
     },
     Statement::While { condition, body } => {
-      while is_truthy(&execute_expression(condition, env)?)? {
+      while is_truthy(&execute_expression(condition, env)?) {
         match execute_block(body, env)? {
           Flow::Continue => {},
           Flow::Return(ret) => return Ok(Flow::Return(ret)),
@@ -240,6 +240,8 @@ pub fn call_function<'life>(name: &str, inputs: &[Expression<'life>], env: &mut 
   let inputs_length = inputs.len();
   let params_length = func_data.arguments.len();
   if inputs_length != params_length {
+    // << @safety: clean up a failed function's scope >> \\
+    env.pop_scope();
     return Err(Error::InvalidFunctionInputsError(format!("Expected {} inputs, got {}!", params_length, inputs_length)));
   }
 
@@ -252,6 +254,10 @@ pub fn call_function<'life>(name: &str, inputs: &[Expression<'life>], env: &mut 
   // << NOW push scope >> \\
   env.push_scope();
   for (param_name, arg_val) in func_data.arguments.iter().zip(evaluated_args.into_iter()) {
+    // << @safety: clean up a failed function's scope >> \\
+    if let Err(_) = arg_val {
+      env.pop_scope();
+    }
     env.define(param_name, arg_val?);
   }
 
