@@ -37,47 +37,6 @@ What the machine has:
 
 ---
 
-## 🏗️ Architecture
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│                            CPU                               │
-│                                                              │
-│   ┌────────────────────────┐      ┌──────────────────────┐   │
-│   │       Registers        │      │      Call stack      │   │
-│   │  x0 … x30  (u64)       │      │   Vec<usize>         │   │
-│   │  x31 = xzr (always 0)  │      │   return addresses   │   │
-│   └────────────────────────┘      └──────────────────────┘   │
-│                                                              │
-│   ┌────────────────────────┐      ┌──────────────────────┐   │
-│   │    Program counter     │      │        Memory        │   │
-│   │    pc : usize          │      │   Vec<u8>, fixed     │   │
-│   └────────────────────────┘      └──────────────────────┘   │
-│                                                              │
-│   ┌────────────────────────┐      ┌──────────────────────┐   │
-│   │   State (is_running)   │      │   Flags  (reserved)  │   │
-│   └────────────────────────┘      └──────────────────────┘   │
-└──────────────────────────────────────────────────────────────┘
-```
-
-### Execution loop
-
-```mermaid
-flowchart LR
-    A[Read IR command at pc] --> B[Run command.execute]
-    B --> C{Did it change pc?}
-    C -- No --> D[pc += 1]
-    C -- Yes --> E[Keep the new pc]
-    D --> F{is_running and pc < len?}
-    E --> F
-    F -- Yes --> A
-    F -- No --> G[Halt]
-```
-
-Branches, `Call`, and `Return` write to `pc` directly, so the loop only advances `pc` when a command did not jump. Execution stops on `Exit`, or when `pc` runs past the end of the program.
-
----
-
 ## 📁 Project layout
 
 | File | Role |
