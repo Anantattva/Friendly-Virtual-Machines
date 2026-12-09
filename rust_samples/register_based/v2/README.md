@@ -35,47 +35,6 @@ Every instruction is a plain Rust type implementing one trait, so the design rea
 
 ---
 
-## 🏗️ Architecture
-
-```
-┌────────────────────────────────────────────────────────────┐
-│                           CPU                              │
-│                                                            │
-│   ┌──────────────────────┐      ┌──────────────────────┐   │
-│   │      Registers       │      │        Flags         │   │
-│   │  x0 … x30   (u64)    │      │   N   Z   C   V      │   │
-│   │  x31 = xzr (always 0)│      └──────────────────────┘   │
-│   └──────────────────────┘                                 │
-│                                                            │
-│   ┌──────────────────────┐      ┌──────────────────────┐   │
-│   │   Program Counter    │      │       Memory         │   │
-│   │   pc : usize         │      │   Vec<u8>, fixed     │   │
-│   └──────────────────────┘      └──────────────────────┘   │
-│                                                            │
-│   ┌──────────────────────┐                                 │
-│   │   State (is_running) │                                 │
-│   └──────────────────────┘                                 │
-└────────────────────────────────────────────────────────────┘
-```
-
-### Execution loop
-
-```mermaid
-flowchart LR
-    A[Fetch instruction at pc] --> B[Call instruction.execute]
-    B --> C{Did it change pc?}
-    C -- No --> D[pc += 1]
-    C -- Yes --> E[Keep the new pc]
-    D --> F{is_running and pc < len?}
-    E --> F
-    F -- Yes --> A
-    F -- No --> G[Halt]
-```
-
-Branches and `ret` write directly to `pc`, so the loop only advances `pc` when an instruction did not jump. Execution stops on `exit`, or when `pc` runs past the end of the program.
-
----
-
 ## 📁 Project layout
 
 | File | Role |
