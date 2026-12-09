@@ -1,1 +1,9 @@
 ## FVM Rust Registers V5
+
+### ✨ What is this?
+
+This is the fifth sample in our series of [Rust Register-based VMs](../). Like all previous 4, it is too inspired from ARM64 architecture, but differs deeply from first 3 designs and borrows & builds upon the [V4](../v4) design heavily.
+
+### 💫 The Design
+- **No Flags:** Just like V4, it has no flags and comparison instructions. Instead it compares & branches directly.
+- **Unified Arithmetic & Branching:** The first 3 implementations had separate instructor for each arithmetic operation & branching operation. The design too, like V4, has one unified `Calc` instruction for arithmetic with `op` enum indicating what operation to perform. Likewise, there's just on `b` instruction with `cd` enum indicating what comparison to perform.
