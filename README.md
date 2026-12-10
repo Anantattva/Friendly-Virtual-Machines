@@ -9,7 +9,7 @@
 [![Footprint: < 7,000 LOC](https://img.shields.io/badge/Footprint-%3C_7%2C000_LOC-brightgreen.svg?style=for-the-badge)]()
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-blue.svg?style=for-the-badge)]()
 
-*No 500,000-line production monoliths. No trivial 50-line toy calculators.*  
+*No 5,00,000-line production monoliths. No trivial 50-line toy calculators.*  
 *Just clean, readable, bare-metal-inspired execution engines you can hold in your head at once.*
 
 [Ontology](#-why-this-repository-exists) • [Design Philosophy](#-design-philosophy) • [Contributing](CONTRIBUTING.md)
@@ -23,7 +23,7 @@
 When learning how virtual machines, instruction sets, and bytecode interpreters actually work under the hood, developers usually hit a wall between two extremes:
 
 1. **The Toy Script:** A 50-line blog tutorial that evaluates `2 + 2` on a stack, missing registers, flags, memory addressing, and real control flow.
-2. **The Industrial Monolith:** Massive runtimes like V8, QEMU, or the JVM, where core execution loops are buried beneath millions of lines of JIT compilers, garbage collectors, and legacy infrastructure.
+2. **The Industrial Monolith:** Massive runtimes like V8, QEMU, or the JVM, where core execution loops are buried beneath lakhs of lines of JIT compilers, garbage collectors, and legacy infrastructure.
 
 **Friendly Virtual Machines** bridges that gap. Every VM in this repository is a self-contained, high-velocity execution engine engineered to stay **strictly under 7,000 lines of code**—complete with custom instruction sets, assemblers, and head-to-head native benchmarks.
 
