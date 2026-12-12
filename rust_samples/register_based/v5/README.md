@@ -13,3 +13,6 @@ This is the fifth sample in our series of [Rust Register-based VMs](../). Like a
 - **Unified Arithmetic & Branching:** The first 3 implementations had separate instructor for each arithmetic operation & branching operation. The design too, like V4, has 2 `Calci/Calcr` instruction for arithmetic with `op` enum indicating what operation to perform (one does register-to-immediate, the other register-to-register). Likewise, there's just 2 `bi/br` instruction with `cd` enum indicating what comparison to perform.
 - **Two-Pass Assembler:** Just like V3, it features a two-pass assembler with label resolution.
 - **Idiomatic Error Handling:** The assembler in V3 would simply panic at any error caught. The assembler here uses `Result<Ok, Err>` to handle error gracefully without crashing the entire thread at once!
+
+### 🚁 The ISA
+The *Instruction Set Architecture* of this version features 28 instructions. It also features 32 `v registers` for f64 types and usual 32 `x registers` for u64 types. It also has instructions for shifting values back-forth from `x to v` & `v to x`.
