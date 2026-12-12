@@ -10,4 +10,6 @@ This is the fifth sample in our series of [Rust Register-based VMs](../). Like a
 
 ### 💫 The Design
 - **No Flags:** Just like V4, it has no flags and comparison instructions. Instead it compares & branches directly.
-- **Unified Arithmetic & Branching:** The first 3 implementations had separate instructor for each arithmetic operation & branching operation. The design too, like V4, has one unified `Calc` instruction for arithmetic with `op` enum indicating what operation to perform. Likewise, there's just on `b` instruction with `cd` enum indicating what comparison to perform.
+- **Unified Arithmetic & Branching:** The first 3 implementations had separate instructor for each arithmetic operation & branching operation. The design too, like V4, has 2 `Calci/Calcr` instruction for arithmetic with `op` enum indicating what operation to perform (one does register-to-immediate, the other register-to-register). Likewise, there's just 2 `bi/br` instruction with `cd` enum indicating what comparison to perform.
+- **Two-Pass Assembler:** Just like V3, it features a two-pass assembler with label resolution.
+- **Idiomatic Error Handling:** The assembler in V3 would simply panic at any error caught. The assembler here uses `Result<Ok, Err>` to handle error gracefully without crashing the entire thread at once!
