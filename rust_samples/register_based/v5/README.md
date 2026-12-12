@@ -2,6 +2,11 @@
   
 ## FVM Rust Registers V5
 
+![Rust](https://img.shields.io/badge/Language-Rust-orange?style=for-the-badge)
+
+![Karma](https://img.shields.io/badge/Karma-Learning-Purple?style=for-the-badge)
+
+![Status](https://img.shields.io/badge/Status-Experimental-00B0FF?style=for-the-badge)
 </div>
 
 ### ✨ What is this?
