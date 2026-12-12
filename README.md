@@ -5,7 +5,9 @@
 ### *A Curated Collection of Diverse, Ultra-Fast, Miniature Virtual Machines*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg?style=for-the-badge)](LICENSE)
-[![Core Language: Rust](https://img.shields.io/badge/Primary-Rust-orange.svg?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
+![Language: Rust](https://img.shields.io/badge/Language-Rust-orange.svg?style=for-the-badge&logo=rust)
+![Language: D](https://img.shields.io/badge/Language-D-AE1020?style=for-the-badge&logo=d)
+![Language: JS](https://img.shields.io/badge/Language-JS-FFEE11?style=for-the-badge&logo=javascript)
 [![Footprint: < 7,000 LOC](https://img.shields.io/badge/Footprint-%3C_7%2C000_LOC-brightgreen.svg?style=for-the-badge)]()
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-blue.svg?style=for-the-badge)]()
 
@@ -36,6 +38,7 @@ When learning how virtual machines, instruction sets, and bytecode interpreters 
 * **📦 Zero External Bloat:** Pure standard library implementations. Clone, compile, and run offline in seconds with zero dependency trees.
 * **📈 Evolutionary Progression:** Each sample builds upon the architectural lessons of the previous one—moving from foundational bytecode loops to full hardware-inspired register machines.
 * **🪩 Diversity:** Each design showcases different implementations for a specific philosophy with benchmarks, optimizations & trade-offs.
+* **🏤 Massive Learning Resource:** For anyone curious to learn languages or observe how things work under the hood — under various design choices & constraints, the repo offers a huge variety from basic register interpreters, stack interpreters, register-less design, AST tree walker, pure hardware emulator, assembly code generators, optimizers, tiny memory management units, virtual operating systems and even more.
 
 ---
 
