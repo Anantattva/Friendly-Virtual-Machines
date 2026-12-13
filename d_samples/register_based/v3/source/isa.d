@@ -153,7 +153,7 @@ void movr(OS os) {
 // ++ uses little-endian encoding ++ \\
 void cmpr(OS os) {
   // << read values >> \\
-  devug writeln("Cmpr was called!");
+  debug writeln("Cmpr was called!");
   const ulong rs1Value = os.read(cast(size_t) os.ram[os.pc + 1]);
   const ulong rs2Value = os.read(cast(size_t) os.ram[os.pc + 2]);
   // << clear first >> \\
