@@ -27,3 +27,8 @@ The virtual machines uses a risc-style design with fixed length instructions & f
   - **x3:** global pointer
   - **x4:** thread pointer
   - **x5:** frame pointer
+  - **x6 - x12 (t0 - t6):** temporaries
+  - **x13 - x20 (a0 - a7):** function arguments & return values
+  - **x21 - x31 (s0 - s10):** saved values
+ 
+  
