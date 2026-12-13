@@ -11,6 +11,13 @@ The third exhibit in our D register based samples of FVM series.
 Moving beyond basic arithmetic & comparisons - this version aims to display how i/o, miniature virtual operating system, heap management & kernel calls look like at interpreter level.
 
 ### 🍁 Killer Features
-- **Function Pointer Dispatch Table:**
-- **I/O Ecalls:**
-- **C-Style Heap Management:**
+- **Function Pointer Dispatch Table:** True *O(1)* complexity. Since D doesn't support GCC style computed gotos, this is the next fastest alternative for maximum interpreter throughput.
+- **I/O Ecalls:** The OS & VM supports 4 environmental or system calls — for heap allocation, free memory, output & input.
+- **C-Style Heap Management:** The OS provides a `malloc` style `awakeSpace` ecall with ID `0x01` that takes the `requestedSpace` as argument, scans the available heap, tracks & allocates chunks and returns back with the start pointer to the chunk. Likewise, it has `free` style `emptySpace` ecall with ID `0x02` that takes the start pointer as argument, scans the internal `occupiedSpace` data structure and cleans the chunk if the pointer is valid (or else crash with error message - catching pointer invalidation & double-free bugs explicitly).
+
+### 🧩 VM Architecture
+The virtual machines uses a risc-style design with fixed length instructions & features about 20 instructions.
+- **32-Bit Width:** Each instruction is strictly 4 bytes wide.
+- **No Decoding:** Unlike the [Rust Registers V1](../../../) that combines bytes into one u32 - adding runtime decoding overhead. This VM takes in raw precoded bytes as program — loads them into `RAM` memory and executes directly via the `PC` program counter direction.
+- **Calling Convention:** It features 32 registers of 64-bit size that obeys the following calling convention (very riscv like, but not exact):
+  - **x0:** zero register
