@@ -18,6 +18,12 @@ Moving beyond basic arithmetic & comparisons - this version aims to display how 
 ### 🧩 VM Architecture
 The virtual machines uses a risc-style design with fixed length instructions & features about 20 instructions.
 - **32-Bit Width:** Each instruction is strictly 4 bytes wide.
-- **No Decoding:** Unlike the [Rust Registers V1](../../../) that combines bytes into one u32 - adding runtime decoding overhead. This VM takes in raw precoded bytes as program — loads them into `RAM` memory and executes directly via the `PC` program counter direction.
+- **No Decoding:** Unlike the [Rust Registers V1](../../../rust_samples/register_based/v1) that combines bytes into one u32 - adding runtime decoding overhead. This VM takes in raw precoded bytes as program — loads them into `RAM` memory and executes directly via the `PC` program counter direction.
+- **3 Flags:** It has 3 flags for decisions & branching (very simple, not ARM-like complex) — `equalFlag`, `greaterThanFlag` & `lessThanFlag`.
 - **Calling Convention:** It features 32 registers of 64-bit size that obeys the following calling convention (very riscv like, but not exact):
   - **x0:** zero register
+  - **x1:** return address
+  - **x2:** stack pointer
+  - **x3:** global pointer
+  - **x4:** thread pointer
+  - **x5:** frame pointer
