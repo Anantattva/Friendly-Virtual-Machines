@@ -52,3 +52,61 @@ v3
 ```
 
 > *Check each file for detailed comments & notes on design choices.*
+
+### 🚀 Test & Benchmarks
+You can run this directly with dub as follows:
+```bash
+# for debug mode (beware, dumps every call site backtrace metadata)
+dub run
+# or for release mode (clean)
+dun run -b release
+```
+
+Benchmarks from Termux Android look like (Redmi 15 5G, Snapdragon 6S Gen 3):
+```bash
+++ Running Our OS's First Test Suite ++
+++ AwakeSpace | SysWrite Test ++
+Hello World!
+Hello World!
+++ Benchmarks ++
+Native D Time:  1900ns
+OS Time:        45700ns
+Gap (OS / D):   24.052632x
+
+++ AwakeSpace | SysWrite Test ++
+This is FVM's D Virtual OS!
+This is FVM's D Virtual OS!
+++ Benchmarks ++
+Native D Time:  1800ns
+OS Time:        39600ns
+Gap (OS / D):   22.000000x
+
+++ AwakeSpace | SysWrite | Free Test ++
+This text you see will be printed & freed immediately!
+This text you see will be printed & freed immediately!
+++ Benchmarks ++
+Native D Time:  2400ns
+OS Time:        33900ns
+Gap (OS / D):   14.125000x
+
+++ AwakeSpace | SysWrite | SysRead | EmptySpace Test ++
+Please enter your name:
+Karan
+Hello Karan
+Please enter your name:
+Karan
+Hello Karan
+++ Benchmarks ++
+Native D Time:  914772900ns
+OS Time:        1315501000ns
+Gap (OS / D):   1.438063x
+```
+
+### 🌅 Philosophy
+<div align="center">
+
+Made with primitives with zero dependencies. Meant to serve one's programming journey, elevate skills & systems building intuition.
+  
+> *।। ॐ नमः शिवाय ।।*
+
+</div>
