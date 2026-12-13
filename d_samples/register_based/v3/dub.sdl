@@ -1,0 +1,20 @@
+// ॐ श्री गणेशाय नम \\
+// ।। ॐ नमः शिवाय ।। \\
+// @date_start 9th December, 2026
+
+name "fvm-d-registers-v3"
+description "A RISC-style bytecode interpreter"
+authors "Anantattva (Karan Gupta)"
+copyright "Copyright © 2026, Karan Gupta (Anantattva)"
+license "MIT"
+
+targetType "executable"
+targetPath "bin"
+
+sourcePaths "source"
+importPaths "source"
+
+configuration "default" {
+  name "fvm-d-registers-v3"
+}
+
