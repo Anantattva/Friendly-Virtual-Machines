@@ -1,6 +1,6 @@
 <div align="center">
 
-## FVM D Registers V3
+## 🗻 FVM D Registers V3 🗻
 ![Architecture](https://img.shields.io/badge/Architecture-RISCV_Inspired-purple?style=for-the-badge&logo=riscv)
 ![Karma](https://img.shields.io/badge/Karma-Learning-01D0AD?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Experimental-hotpink?style=for-the-badge)
@@ -21,7 +21,8 @@ Moving beyond basic arithmetic & comparisons - this version aims to display how 
 - **Hardwired Backtrace Debugs:** D language provides `debug` idiom where the following line or block is compiled only during debug builds and omitted during release builds. It helps provide clear diagnostics & trace back the execution path at every call site to hunt the bug or runtime error.
 
 ### 🛰 Virtual Operating System
-The virtual system talks to our `virtual OS` that orchestrates the memory management unit, registers, program loading & execution. The virtual OS is the soul of this project actually and also provides the mechanism for gorgeous `ecalls` design.
+The virtual system talks to our `virtual OS` that orchestrates the memory management unit, registers, program loading & execution.
+> *The virtual OS is the soul of this project actually and also provides the mechanism for gorgeous `ecalls` design.*
 
 ### 🧩 VM Architecture
 The virtual machines uses a risc-style design with fixed length instructions & features about 20 instructions.
