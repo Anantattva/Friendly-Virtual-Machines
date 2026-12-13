@@ -61,7 +61,7 @@ Some of the best exhibits in our museum repo are:
 - [Rust Registers V3](rust_samples/register_based/v3)
 - [Rust Registers V5](rust_samples/register_based/v5)
 - [D Registers V3](rust_samples/register_based/v3)
-- 
+
 ---
 
 ## 🎬 How to Run
