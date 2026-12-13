@@ -2,6 +2,10 @@
 
 ## FVM D Registers V3
 ![Architecture](https://img.shields.io/badge/Architecture-RISCV_Inspired-purple?style=for-the-badge&logo=riscv)
+![Karma](https://img.shields.io/badge/Karma-Learning-01D0AD?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Experimental-hotpink?style=for-the-badge)
+
+> *ॐ श्री गणेशाय नमः* | *ॐ नमः शिवाय*
 
 </div>
 
@@ -14,6 +18,9 @@ Moving beyond basic arithmetic & comparisons - this version aims to display how 
 - **Function Pointer Dispatch Table:** True *O(1)* complexity. Since D doesn't support GCC style computed gotos, this is the next fastest alternative for maximum interpreter throughput.
 - **I/O Ecalls:** The OS & VM supports 4 environmental or system calls — for heap allocation, free memory, output & input.
 - **C-Style Heap Management:** The OS provides a `malloc` style `awakeSpace` ecall with ID `0x01` that takes the `requestedSpace` as argument, scans the available heap, tracks & allocates chunks and returns back with the start pointer to the chunk. Likewise, it has `free` style `emptySpace` ecall with ID `0x02` that takes the start pointer as argument, scans the internal `occupiedSpace` data structure and cleans the chunk if the pointer is valid (or else crash with error message - catching pointer invalidation & double-free bugs explicitly).
+
+### 🛰 Virtual Operating System
+The virtual system talks to our `virtual OS` that orchestrates the memory management unit, registers, program loading & execution. The virtual OS is the soul of this project actually and also provides the mechanism for gorgeous `` design.
 
 ### 🧩 VM Architecture
 The virtual machines uses a risc-style design with fixed length instructions & features about 20 instructions.
