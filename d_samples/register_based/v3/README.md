@@ -18,9 +18,10 @@ Moving beyond basic arithmetic & comparisons - this version aims to display how 
 - **Function Pointer Dispatch Table:** True *O(1)* complexity. Since D doesn't support GCC style computed gotos, this is the next fastest alternative for maximum interpreter throughput.
 - **I/O Ecalls:** The OS & VM supports 4 environmental or system calls — for heap allocation, free memory, output & input.
 - **C-Style Heap Management:** The OS provides a `malloc` style `awakeSpace` ecall with ID `0x01` that takes the `requestedSpace` as argument, scans the available heap, tracks & allocates chunks and returns back with the start pointer to the chunk. Likewise, it has `free` style `emptySpace` ecall with ID `0x02` that takes the start pointer as argument, scans the internal `occupiedSpace` data structure and cleans the chunk if the pointer is valid (or else crash with error message - catching pointer invalidation & double-free bugs explicitly).
+- **Hardwired Backtrace Debugs:** D language provides `debug` idiom where the following line or block is compiled only during debug builds and omitted during release builds. It helps provide clear diagnostics & trace back the execution path at every call site to hunt the bug or runtime error.
 
 ### 🛰 Virtual Operating System
-The virtual system talks to our `virtual OS` that orchestrates the memory management unit, registers, program loading & execution. The virtual OS is the soul of this project actually and also provides the mechanism for gorgeous `` design.
+The virtual system talks to our `virtual OS` that orchestrates the memory management unit, registers, program loading & execution. The virtual OS is the soul of this project actually and also provides the mechanism for gorgeous `ecalls` design.
 
 ### 🧩 VM Architecture
 The virtual machines uses a risc-style design with fixed length instructions & features about 20 instructions.
@@ -38,4 +39,16 @@ The virtual machines uses a risc-style design with fixed length instructions & f
   - **x13 - x20 (a0 - a7):** function arguments & return values
   - **x21 - x31 (s0 - s10):** saved values
  
-  
+### 🚟 Project Structure
+```
+v3
+- dub.sdl
+- source
+  - main.d           // entry point
+  - os.d             // virtual os
+  - isa.d            // bytecode commands
+  - ecallhandlers.d  // individual ecalls
+  - test.d           // tests with benchmarks
+```
+
+> *Check each file for detailed comments & notes on design choices.*
