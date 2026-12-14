@@ -35,3 +35,10 @@ llvm-objcopy -O binary -j .text add_test.o add_test.bin
 
 ### 🎓 References
 The PDF provided here was used as the reference material for writing this VM: [RISCV CARD pdf](https://www.google.com/url?opi=89978449&q=https://www.cs.sfu.ca/~ashriram/Courses/CS295/assets/notebooks/RISCV/RISCV_CARD.pdf&sa=U&ved=2ahUKEwib4vON_9KYAxVQUWwGHRD_A_UQFnoECBQQAQ&usg=AOvVaw3Ku5r9hxurLgrqr0nF7SoF)
+
+### 🏵 Design
+- **4 Byte Instructions:** As with any RISC ISA, this too uses uniformly 32-bit sized instructions.
+- **D SumTypes:** Utilizes algebraic data types & sumtypes provided by D `std.sumtype` libraries.
+- **Unoptimized Design:** Correctness & safety was prioritized for this VM. As a result, it goes through heavy type-checking, bit-field extraction + checking phases during execution.
+- **Sign Extension:** Great emphasis was placed on getting right signed-ness of RISC-V architecture.
+- **Core 6 Types Implemented:** RISC-V provides 6 formats for encoding instructions: `R, I, S, B, U, J`. And each was carefully handled & implemented as per the reference.
