@@ -3,7 +3,7 @@
 ### FVM D Registers V2
 *A Tiny VM - Capable of executing Clang compiled freestanding, no stdlib binaries*
 
-![Architecture](https://img.shields.io/badge/Architecture-RISCV32I-blue?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-RISCV32I-blue?style=for-the-badge&logo=risc-v)
 ![Tested](https://img.shields.io/badge/Tested_With-Clang-hotpink?style=for-the-badge&logo=llvm)
 </div>
 
@@ -25,4 +25,10 @@ llvm-objcopy -O binary -j .text add_test.o add_test.bin
 - **Target Flag:** `--target=riscv32-unknown-elf` tells to compile into RISC-V 32-bit ISA; unknown tells assume bare-metal, no OS & libc; elf tells to produce a elf binary.
 - **Architecture Flag:** `-march=rv32i` tells to compile into RISC-V32 ISA while `-march=rv32im` tells to compile into RISC-V 32I + M multiply extensions ISA.
 - **ABI Flag:** `-mabi=ilp32`sets the standard RV321 calling convention & 32-bit data & pointer sizes.
-- 
+- **Freestanding Flag:** `-ffreestanding` tells to assume bare-metal / no host OS.
+- **No stdlib Flag:** `-nostdlib` tells to assume no underlying C functions or libraries.
+- **Linker Flags:** `-ffunction-sections` tells to place each function into its own `.text.<.fn>` section. `-Wl, -T, linker.ld` is used when we want to link a custom helper linker script.
+- **Optimization Flag:** `-O0` is just no optimization flag.
+
+> @note:
+> Gemini AI was used greatly in implementing & getting these compiler flags correct.
