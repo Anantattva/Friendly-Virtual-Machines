@@ -11,6 +11,7 @@
 The second exhibit in our [FVM D Registers Series](../) is a RISC-V based virtual machines & bytecode interpreters that strictly obeys the RV32I instruction encoding format. It supports only the 39 core instruction provided by the base RISC-V 32-bit instruction set architecture.
 
 ### ⚓ Killer Features
+- **Complete Base ISA Support:** It supports all 39 instructions provided by the *RISC-V 32-bit Base Integer* set architecture, with hardware accurate bit-field encoding, extraction & sign-extensions.
 - **Runs LLVM Binaries:** We wrote C code without `stdlib` and compiled with `ffreestanding` mode via Clang/LLVM. This VM could execute those correctly (meaning, it's basically a virtual RISC-V CPU already).
 
 ### Clang Compilation
