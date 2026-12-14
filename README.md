@@ -9,7 +9,7 @@
 ![Language: D](https://img.shields.io/badge/Language-D-AE1020?style=for-the-badge&logo=d)
 ![Language: JS](https://img.shields.io/badge/Language-JS-FFEE11?style=for-the-badge&logo=javascript)
 [![Footprint: < 7,000 LOC](https://img.shields.io/badge/Footprint-%3C_7%2C000_LOC-brightgreen.svg?style=for-the-badge)]()
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-blue.svg?style=for-the-badge)]()
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Shunya-blue.svg?style=for-the-badge)]()
 
 *No 5,00,000-line production monoliths. No trivial 50-line toy calculators.*  
 *Just clean, readable, bare-metal-inspired execution engines you can hold in your head at once.*
