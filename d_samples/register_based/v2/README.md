@@ -12,3 +12,15 @@ The second exhibit in our [FVM D Registers Series](../) is a RISC-V based virtua
 
 ### ⚓ Killer Features
 - **Runs LLVM Binaries:** We wrote C code without `stdlib` and compiled with `ffreestanding` mode via Clang/LLVM. This VM could execute those correctly (meaning, it's basically a virtual RISC-V CPU already).
+
+### Clang Compilation
+We provided the compiled binaries here already. The following is a reference for the compilation commands & flags used:
+```bash
+clang --target=riscv32-unknown-elf -march=rv32im -mabi=ilp32 -O0 -ffreestanding -fno-pic -ffunction-sections -nostdlib -Wl,-T,linker.ld collatz.c -o collatz.elf
+llvm-objcopy -O binary collatz.elf collatz.bin
+
+clang --target=riscv32-unknown-elf -march=rv32i -mabi=ilp32 -O0 -ffreestanding -fno-pic -c add_test.c -o add_test.o
+llvm-objcopy -O binary -j .text add_test.o add_test.bin
+```
+- **Target Flag:** `--target=riscv32-unknown-elf` tells to compile into RISC-V 32-bit ISA; unknown tells assume bare-metal, no OS & libc; elf tells to produce a elf binary.
+- **March Flag:** `-march=rv32i` tells to compile into RISC-V32 ISA while `-march=rv32im` tells to compile into RISC-V 32I + M multiply extensions ISA.
