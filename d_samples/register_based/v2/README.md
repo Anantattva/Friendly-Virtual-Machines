@@ -32,3 +32,6 @@ llvm-objcopy -O binary -j .text add_test.o add_test.bin
 
 > @note:
 > Gemini AI was used greatly in implementing & getting these compiler flags correct.
+
+### 🎓 References
+The PDF provided here was used as the reference material for writing this VM: [RISCV CARD pdf](https://www.google.com/url?opi=89978449&q=https://www.cs.sfu.ca/~ashriram/Courses/CS295/assets/notebooks/RISCV/RISCV_CARD.pdf&sa=U&ved=2ahUKEwib4vON_9KYAxVQUWwGHRD_A_UQFnoECBQQAQ&usg=AOvVaw3Ku5r9hxurLgrqr0nF7SoF)
