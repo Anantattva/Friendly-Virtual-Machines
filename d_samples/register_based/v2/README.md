@@ -23,4 +23,6 @@ clang --target=riscv32-unknown-elf -march=rv32i -mabi=ilp32 -O0 -ffreestanding -
 llvm-objcopy -O binary -j .text add_test.o add_test.bin
 ```
 - **Target Flag:** `--target=riscv32-unknown-elf` tells to compile into RISC-V 32-bit ISA; unknown tells assume bare-metal, no OS & libc; elf tells to produce a elf binary.
-- **March Flag:** `-march=rv32i` tells to compile into RISC-V32 ISA while `-march=rv32im` tells to compile into RISC-V 32I + M multiply extensions ISA.
+- **Architecture Flag:** `-march=rv32i` tells to compile into RISC-V32 ISA while `-march=rv32im` tells to compile into RISC-V 32I + M multiply extensions ISA.
+- **ABI Flag:** `-mabi=ilp32`sets the standard RV321 calling convention & 32-bit data & pointer sizes.
+- 
