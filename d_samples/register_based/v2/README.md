@@ -42,3 +42,11 @@ The PDF provided here was used as the reference material for writing this VM: [R
 - **Unoptimized Design:** Correctness & safety was prioritized for this VM. As a result, it goes through heavy type-checking, bit-field extraction + checking phases during execution.
 - **Sign Extension:** Great emphasis was placed on getting right signed-ness of RISC-V architecture.
 - **Core 6 Types Implemented:** RISC-V provides 6 formats for encoding instructions: `R, I, S, B, U, J`. And each was carefully handled & implemented as per the reference.
+
+<div align="center">
+
+> Made with dedication & discipline. May our codes be safe, elegant & fast. May our minds be pure & lives happy.
+
+> *।। ॐ नमः शिवाय ।।*
+
+</div>
