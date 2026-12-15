@@ -9,8 +9,6 @@ import isa;
 import ecallhandlers : EcallID;
 
 import std.stdio;
-import std.array;
-import std.algorithm;
 import core.time : MonoTime;
 
 // ++ TESTS & BENCHMARKS
