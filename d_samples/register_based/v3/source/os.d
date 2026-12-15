@@ -4,7 +4,7 @@
 
 module os;
 
-import isa : dispatchTable, executeViaSwitchTable;
+import isa : executeViaFunctionPointerDispatchTable, executeViaSwitchTable;
 
 import std.stdio;
 import std.exception : enforce;
@@ -120,7 +120,6 @@ class OS {
     debug writeln("Execution Style: ", style);
     loadProgramIntoMemory(program);
     this.pc = 0;
-    size_t opcode = 0;
     size_t oldPC = this.pc;
     this.state.isRunning = true;
     while (this.state.isRunning && this.pc < program.length) {
@@ -131,9 +130,7 @@ class OS {
       // << check style >> \\
       final switch (style) {      
         case this.ExecutionEngine.FunctionPointerDispatchTable:
-          // << get opcode -> get function pointer -> pass os reference & execute >> \\
-          opcode = cast(size_t) this.ram[this.pc];
-          dispatchTable[opcode](this);
+          executeViaFunctionPointerDispatchTable(this);
           break;
         case this.ExecutionEngine.SwitchTable:
           executeViaSwitchTable(this);
