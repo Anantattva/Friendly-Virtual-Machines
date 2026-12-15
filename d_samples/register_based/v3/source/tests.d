@@ -77,9 +77,14 @@ private void testAllocAndSysWrite(string text) {
   // << OS Benchmark >> \\
   writeln("++ AwakeSpace | SysWrite Test ++");
   myOS.reset();
-  const auto startOS = MonoTime.currTime();
-  myOS.executeProgram(program);
-  const auto timeOS = (MonoTime.currTime() - startOS).total!"nsecs"();
+  // << FPDT >> \
+  const auto startFpdtOS = MonoTime.currTime();
+  myOS.executeProgram(program, OS.ExecutionEngine.FunctionPointerDispatchTable);
+  const auto timeFpdtOS = (MonoTime.currTime() - startFpdtOS).total!"nsecs"();
+  // << Switch >> \\
+  const auto startSwitchOS = MonoTime.currTime();
+  myOS.executeProgram(program, OS.ExecutionEngine.SwitchTable);
+  const auto timeSwitchOS = (MonoTime.currTime() - startSwitchOS).total!"nsecs"();
   debug {
     writeln("TESTED RESULTS by this test:");
     writeln("Program counter not-updating bug fixed!");
@@ -95,11 +100,14 @@ private void testAllocAndSysWrite(string text) {
   const auto timeNative = (MonoTime.currTime() - startNative).total!"nsecs"();
 
   // << Results >> \\
-  const auto gap = (cast(double) timeOS) / (cast(double) timeNative);
+  const auto gapFpdt = (cast(double) timeFpdtOS) / (cast(double) timeNative);
+  const auto gapSwitch = (cast(double) timeSwitchOS) / (cast(double) timeNative);
   writeln("++ Benchmarks ++");
-  writefln("Native D Time:  %dns", timeNative);
-  writefln("OS Time:        %dns", timeOS);
-  writefln("Gap (OS / D):   %fx\n", gap);
+  writefln("Native D Time:       %dns", timeNative);
+  writefln("OS FPDT Time:        %dns", timeFpdtOS);
+  writefln("OS Switch Time:      %dns", timeSwitchOS);
+  writefln("Gap (OS FPDT / D):   %fx\n", gapFpdt);
+  writefln("Gap (OS Switch / D): %fx\n", gapSwitch);
 }
 
 private void testAllocSysWriteAndFree(string text) {
@@ -134,9 +142,14 @@ private void testAllocSysWriteAndFree(string text) {
   // << OS Benchmark >> \\
   writeln("++ AwakeSpace | SysWrite | Free Test ++");
   myOS.reset();
-  const auto startOS = MonoTime.currTime();
-  myOS.executeProgram(program);
-  const auto timeOS = (MonoTime.currTime() - startOS).total!"nsecs"();
+  // << FPDT >> \
+  const auto startFpdtOS = MonoTime.currTime();
+  myOS.executeProgram(program, OS.ExecutionEngine.FunctionPointerDispatchTable);
+  const auto timeFpdtOS = (MonoTime.currTime() - startFpdtOS).total!"nsecs"();
+  // << Switch >> \\
+  const auto startSwitchOS = MonoTime.currTime();
+  myOS.executeProgram(program, OS.ExecutionEngine.SwitchTable);
+  const auto timeSwitchOS = (MonoTime.currTime() - startSwitchOS).total!"nsecs"();
   debug {
     writeln("TESTED RESULTS by this test:");
     writeln("Text prints well!");
@@ -150,11 +163,14 @@ private void testAllocSysWriteAndFree(string text) {
   const auto timeNative = (MonoTime.currTime() - startNative).total!"nsecs"();
 
   // << Results >> \\
-  const auto gap = (cast(double) timeOS) / (cast(double) timeNative);
+  const auto gapFpdt = (cast(double) timeFpdtOS) / (cast(double) timeNative);
+  const auto gapSwitch = (cast(double) timeSwitchOS) / (cast(double) timeNative);
   writeln("++ Benchmarks ++");
-  writefln("Native D Time:  %dns", timeNative);
-  writefln("OS Time:        %dns", timeOS);
-  writefln("Gap (OS / D):   %fx\n", gap);
+  writefln("Native D Time:       %dns", timeNative);
+  writefln("OS FPDT Time:        %dns", timeFpdtOS);
+  writefln("OS Switch Time:      %dns", timeSwitchOS);
+  writefln("Gap (OS FPDT / D):   %fx\n", gapFpdt);
+  writefln("Gap (OS Switch / D): %fx\n", gapSwitch);
 }
 
 void testSysRead() {
@@ -220,9 +236,14 @@ void testSysRead() {
   // << OS Benchmark >> \\
   writeln("++ AwakeSpace | SysWrite | SysRead | EmptySpace Test ++ ");
   myOS.reset();
-  const auto startOS = MonoTime.currTime();
-  myOS.executeProgram(program);
-  const auto timeOS = (MonoTime.currTime() - startOS).total!"nsecs"();
+  // << FPDT >> \
+  const auto startFpdtOS = MonoTime.currTime();
+  myOS.executeProgram(program, OS.ExecutionEngine.FunctionPointerDispatchTable);
+  const auto timeFpdtOS = (MonoTime.currTime() - startFpdtOS).total!"nsecs"();
+  // << Switch >> \\
+  const auto startSwitchOS = MonoTime.currTime();
+  myOS.executeProgram(program, OS.ExecutionEngine.SwitchTable);
+  const auto timeSwitchOS = (MonoTime.currTime() - startSwitchOS).total!"nsecs"();
   debug {
     writeln("TESTED RESULTS by this test:");
     writeln("Movr & SysRead work well!");
@@ -236,11 +257,14 @@ void testSysRead() {
   const auto timeNative = (MonoTime.currTime() - startNative).total!"nsecs"();
 
   // << Results >> \\
-  const auto gap = (cast(double) timeOS) / (cast(double) timeNative);
+  const auto gapFpdt = (cast(double) timeFpdtOS) / (cast(double) timeNative);
+  const auto gapSwitch = (cast(double) timeSwitchOS) / (cast(double) timeNative);
   writeln("++ Benchmarks ++");
-  writefln("Native D Time:  %dns", timeNative);
-  writefln("OS Time:        %dns", timeOS);
-  writefln("Gap (OS / D):   %fx\n", gap);
+  writefln("Native D Time:       %dns", timeNative);
+  writefln("OS FPDT Time:        %dns", timeFpdtOS);
+  writefln("OS Switch Time:      %dns", timeSwitchOS);
+  writefln("Gap (OS FPDT / D):   %fx\n", gapFpdt);
+  writefln("Gap (OS Switch / D): %fx\n", gapSwitch);
 }
 
 void runTests() {
