@@ -4,6 +4,8 @@
 *The First VM of the FVM Series with Dual Execution Style Support*
 
 ![Architecture](https://img.shields.io/badge/Architecture-RISCV_Inspired-purple?style=for-the-badge&logo=riscv)
+![Engine Style 1](https://img.shields.io/badge/Style-Function_Pointer_Dispatch_Table-blue?style=for-the-badge)
+![Engine Style 2](https://img.shields.io/badge/Style-Switch_Table-blue?style=for-the-badge)
 ![Karma](https://img.shields.io/badge/Karma-Learning-01D0AD?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Experimental-hotpink?style=for-the-badge)
 
