@@ -75,8 +75,9 @@ enum RegisterMnemonics : ubyte {
 }
 
 // @design
+// @execution_style
 // ++ Function Pointer Dispatch Table ++ \\
-// ++ True O(1) complexity - maximum interpreter throughput ++ \\
+// ++ O(1) time ++ \\
 alias instFnPtr = void function(OS);
 immutable instFnPtr[] dispatchTable = [
   &ebreak,
@@ -100,6 +101,36 @@ immutable instFnPtr[] dispatchTable = [
   &strb,
   &ldrb
 ];
+
+// @design
+// @execution_style
+// ++ Switch Table ++ \\
+// ++ O(1) time ++ \\
+void executeViaSwitchTable(OS os) {
+  const ubyte opcode = os.ram[os.pc];
+  final switch (opcode) {
+    case InstructionOpcode.Ebreak: ebreak(os); break;
+    case InstructionOpcode.Ecall:  ecall(os);  break;
+    case InstructionOpcode.Movi:   movi(os);   break;
+    case InstructionOpcode.Movr:   movr(os);   break;
+    case InstructionOpcode.Cmpr:   cmpr(os);   break;
+    case InstructionOpcode.Beq:    beq(os);    break;
+    case InstructionOpcode.Bne:    bne(os);    break;
+    case InstructionOpcode.Bgt:    bgt(os);    break;
+    case InstructionOpcode.Blt:    blt(os);    break;
+    case InstructionOpcode.Bge:    bge(os);    break;
+    case InstructionOpcode.Ble:    ble(os);    break;
+    case InstructionOpcode.Add:    add(os);    break;
+    case InstructionOpcode.Sub:    sub(os);    break;
+    case InstructionOpcode.Mul:    mul(os);    break;
+    case InstructionOpcode.Div:    div(os);    break;
+    case InstructionOpcode.Rem:    rem(os);    break;
+    case InstructionOpcode.Str:    str(os);    break;
+    case InstructionOpcode.Ldr:    ldr(os);    break;
+    case InstructionOpcode.Strb:   strb(os);   break;
+    case InstructionOpcode.Ldrb:   ldrb(os);   break;
+  }
+}
 
 // ++ 0x00 Instruction: ebreak ++ \\
 // ++ halts environment execution ++ \\
@@ -146,6 +177,16 @@ void movr(OS os) {
 }
 
 // +++++ REGISTER-TO-REGISTER INSTRUCTIONS +++++ \\
+
+// @note
+// @design
+// our earlier intent was to NOT use compare & flags
+// just compare & branch directly in one Instruction
+// !! THE FLAW !!
+// this would limit our branches & program sizes to mere U8::MAX = 255
+// !! THE FIX !!
+// we instead used compare + branch
+// this expands branch & program size limit to U24::MAX = 2^24 - 1 = 1,67,77,215
 
 // ++ 0x04 Instruction: cmpr ++ \\
 // ++ compares 2 registers & sets flags ++ \\
@@ -372,4 +413,3 @@ void ldrb(OS os) {
   const ulong value = cast(ulong) os.ram[ta];
   os.write(tr, value);
 }
-
