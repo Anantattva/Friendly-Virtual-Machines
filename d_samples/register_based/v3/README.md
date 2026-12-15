@@ -106,7 +106,7 @@ Gap (OS / D):   1.438063x
 ### 🌅 Philosophy
 <div align="center">
 
-Made with primitives with zero dependencies. Meant to serve one's programming journey, elevate skills & systems building intuition.
+Made with fundamentals & zero dependencies. Meant to serve one's programming journey, elevate skills & systems building intuition.
   
 > *।। ॐ नमः शिवाय ।।*
 
