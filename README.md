@@ -18,8 +18,6 @@
 
 </div>
 
----
-
 ## 🎯 Why This Repository Exists
 
 When learning how virtual machines, instruction sets, and bytecode interpreters actually work under the hood, developers usually hit a wall between two extremes:
@@ -29,8 +27,6 @@ When learning how virtual machines, instruction sets, and bytecode interpreters 
 
 **Friendly Virtual Machines** bridges that gap. Every VM in this repository is a self-contained, high-velocity execution engine engineered to stay **strictly under 7,000 lines of code**—complete with custom instruction sets, assemblers, and head-to-head native benchmarks.
 
----
-
 ## 🧠 Design Philosophy
 
 * **📖 Readability First:** Every module is cleanly separated (CPU state, register file, ISA semantics, assembler, tests suite) with clear architectural comments so you can trace every cycle from text to execution.
@@ -39,8 +35,6 @@ When learning how virtual machines, instruction sets, and bytecode interpreters 
 * **📈 Evolutionary Progression:** Each sample builds upon the architectural lessons of the previous one—moving from foundational bytecode loops to full hardware-inspired register machines.
 * **🪩 Diversity:** Each design showcases different implementations for a specific philosophy with benchmarks, optimizations & trade-offs.
 * **🏤 Massive Learning Resource:** For anyone curious to learn languages are built or observe how things work under the hood with various design choices & constraints — the repo offers a huge variety from basic register interpreters, stack interpreters, register-less design, AST tree walker, pure hardware emulator, assembly code generators, optimizers, tiny memory management units, virtual operating systems and even more.
-
----
 
 ## 🏛️ The Virtual Machines
 
@@ -53,16 +47,12 @@ Currently, the repo contains Rust & D samples:
 
 *(Check individual sample folders for detailed ISA tables and deep-dive architecture notes.)*
 
----
-
 ## ☄️ The Best Ones
 
 Some of the best exhibits in our museum repo are:
 - [Rust Registers V3](rust_samples/register_based/v3)
 - [Rust Registers V5](rust_samples/register_based/v5)
 - [D Registers V3](rust_samples/register_based/v3)
-
----
 
 ## 🎬 How to Run
 Clone the repo into any preferred directory or name & navigate to it:
