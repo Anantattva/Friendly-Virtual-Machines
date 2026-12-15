@@ -7,7 +7,6 @@ module ecallhandlers;
 import os : OS;
 import isa;
 
-import std.exception : enforce;
 import std.stdio;
 
 // ++ THIS FILE CONTAINS THE INDIVIDUAL HANDLERS FOR ECALLS
