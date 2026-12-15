@@ -102,6 +102,11 @@ immutable instFnPtr[] dispatchTable = [
   &ldrb
 ];
 
+void executeViaFunctionPointerDispatchTable(OS os) {          
+  const size_t opcode = cast(size_t) os.ram[os.pc];          
+  dispatchTable[opcode](os);
+}
+
 // @design
 // @execution_style
 // ++ Switch Table ++ \\
