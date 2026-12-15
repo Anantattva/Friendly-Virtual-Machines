@@ -1,6 +1,8 @@
 <div align="center">
 
 ## 🗻 FVM D Registers V3 🗻
+*The First VM of the FVM Series with Dual Execution Style Support*
+
 ![Architecture](https://img.shields.io/badge/Architecture-RISCV_Inspired-purple?style=for-the-badge&logo=riscv)
 ![Karma](https://img.shields.io/badge/Karma-Learning-01D0AD?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Experimental-hotpink?style=for-the-badge)
@@ -14,8 +16,13 @@
 The third exhibit in our D register based samples of FVM series.
 Moving beyond basic arithmetic & comparisons - this version aims to display how i/o, miniature virtual operating system, heap management & kernel calls look like at interpreter level.
 
+> Provides 2 execution engines:
+> - Function Pointer Dispatch Table
+> - Switch Table
+
 ### 🍁 Killer Features
-- **Function Pointer Dispatch Table:** True *O(1)* complexity. Since D doesn't support GCC style computed gotos, this is the next fastest alternative for maximum interpreter throughput.
+- **Dual Engine Support:** Both yield *O(1)* time. Since D doesn't support GCC style computed gotos, these 2 are the next fastest alternative for maximum interpreter throughput.
+- **Debate Ended:** One can know & test which among the 2 are faster.
 - **I/O Ecalls:** The OS & VM supports 4 environmental or system calls — for heap allocation, free memory, output & input.
 - **C-Style Heap Management:** The OS provides a `malloc` style `awakeSpace` ecall with ID `0x01` that takes the `requestedSpace` as argument, scans the available heap, tracks & allocates chunks and returns back with the start pointer to the chunk. Likewise, it has `free` style `emptySpace` ecall with ID `0x02` that takes the start pointer as argument, scans the internal `occupiedSpace` data structure and cleans the chunk if the pointer is valid (or else crash with error message - catching pointer invalidation & double-free bugs explicitly).
 - **Hardwired Backtrace Debugs:** D language provides `debug` idiom where the following line or block is compiled only during debug builds and omitted during release builds. It helps provide clear diagnostics & trace back the execution path at every call site to hunt the bug or runtime error.
@@ -67,40 +74,44 @@ Benchmarks from Termux Android look like (Redmi 15 5G, Snapdragon 6S Gen 3):
 ```bash
 ++ Running Our OS's First Test Suite ++
 ++ AwakeSpace | SysWrite Test ++
-Hello World!
-Hello World!
-++ Benchmarks ++
-Native D Time:  1900ns
-OS Time:        45700ns
-Gap (OS / D):   24.052632x
-
+Hello World!                        Hello World!
+Hello World!                        ++ Benchmarks ++                    Native D Time:       1300ns
+OS FPDT Time:        30900ns
+OS Switch Time:      4900ns
+Gap (OS FPDT / D):   23.769231x                                         Gap (OS Switch / D): 3.769231x      
 ++ AwakeSpace | SysWrite Test ++
 This is FVM's D Virtual OS!
-This is FVM's D Virtual OS!
-++ Benchmarks ++
-Native D Time:  1800ns
-OS Time:        39600ns
-Gap (OS / D):   22.000000x
+This is FVM's D Virtual OS!         This is FVM's D Virtual OS!         ++ Benchmarks ++                    Native D Time:       1300ns
+OS FPDT Time:        26700ns        OS Switch Time:      4500ns
+Gap (OS FPDT / D):   20.538462x     
+Gap (OS Switch / D): 3.461538x
 
 ++ AwakeSpace | SysWrite | Free Test ++
 This text you see will be printed & freed immediately!
 This text you see will be printed & freed immediately!
+This text you see will be printed & freed immediately!
 ++ Benchmarks ++
-Native D Time:  2400ns
-OS Time:        33900ns
-Gap (OS / D):   14.125000x
+Native D Time:       1100ns
+OS FPDT Time:        35000ns
+OS Switch Time:      4800ns
+Gap (OS FPDT / D):   31.818182x
+                                    Gap (OS Switch / D): 4.363636x                                          ++ AwakeSpace | SysWrite | SysRead | EmptySpace Test ++
+Please enter your name:
+Karan
+Hello Karan
+Please enter your name:
+Karan
+Hello Karan
+Please enter your name:
+Karan
+Hello Karan
+++ Benchmarks ++
+Native D Time:       788118300ns
+OS FPDT Time:        1227439100ns
+OS Switch Time:      920747200ns
+Gap (OS FPDT / D):   1.557430x
 
-++ AwakeSpace | SysWrite | SysRead | EmptySpace Test ++
-Please enter your name:
-Karan
-Hello Karan
-Please enter your name:
-Karan
-Hello Karan
-++ Benchmarks ++
-Native D Time:  914772900ns
-OS Time:        1315501000ns
-Gap (OS / D):   1.438063x
+Gap (OS Switch / D): 1.168286x
 ```
 
 ### 🌅 Philosophy
