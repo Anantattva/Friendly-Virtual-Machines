@@ -74,15 +74,24 @@ Benchmarks from Termux Android look like (Redmi 15 5G, Snapdragon 6S Gen 3):
 ```bash
 ++ Running Our OS's First Test Suite ++
 ++ AwakeSpace | SysWrite Test ++
-Hello World!                        Hello World!
-Hello World!                        ++ Benchmarks ++                    Native D Time:       1300ns
+Hello World!
+Hello World!
+Hello World!
+++ Benchmarks ++
+Native D Time:       1300ns
 OS FPDT Time:        30900ns
 OS Switch Time:      4900ns
-Gap (OS FPDT / D):   23.769231x                                         Gap (OS Switch / D): 3.769231x      
+Gap (OS FPDT / D):   23.769231x
+Gap (OS Switch / D): 3.769231x
+    
 ++ AwakeSpace | SysWrite Test ++
 This is FVM's D Virtual OS!
-This is FVM's D Virtual OS!         This is FVM's D Virtual OS!         ++ Benchmarks ++                    Native D Time:       1300ns
-OS FPDT Time:        26700ns        OS Switch Time:      4500ns
+This is FVM's D Virtual OS!
+This is FVM's D Virtual OS!
+++ Benchmarks ++
+Native D Time:       1300ns
+OS FPDT Time:        26700ns
+OS Switch Time:      4500ns
 Gap (OS FPDT / D):   20.538462x     
 Gap (OS Switch / D): 3.461538x
 
@@ -95,7 +104,9 @@ Native D Time:       1100ns
 OS FPDT Time:        35000ns
 OS Switch Time:      4800ns
 Gap (OS FPDT / D):   31.818182x
-                                    Gap (OS Switch / D): 4.363636x                                          ++ AwakeSpace | SysWrite | SysRead | EmptySpace Test ++
+Gap (OS Switch / D): 4.363636x
+
+++ AwakeSpace | SysWrite | SysRead | EmptySpace Test ++
 Please enter your name:
 Karan
 Hello Karan
