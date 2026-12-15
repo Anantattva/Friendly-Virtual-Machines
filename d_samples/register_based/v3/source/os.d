@@ -4,7 +4,7 @@
 
 module os;
 
-import isa : dispatchTable;
+import isa : dispatchTable, executeViaSwitchTable;
 
 import std.stdio;
 import std.exception : enforce;
@@ -44,7 +44,18 @@ class OS {
   
   // this vector represents the slots of heap memory that are occupied
   // we scan this for our custom malloc/realloc/free
-  AllocatedMemory[] occupiedSpace;  
+  AllocatedMemory[] occupiedSpace;
+
+  // this enum holds the Variant for execution engine
+  // we support two engines:
+  //   ++ Function Pointer Dispatch Table
+  //   ++ Switch Table
+  // Both take O(1) time
+  // FINALLY LETS FIND WHICH IS FASTER BY ACTUAL TESTING
+  enum ExecutionEngine {
+    FunctionPointerDispatchTable,
+    SwitchTable,
+  }
   
   this(size_t memorySize, size_t stackSize) {
     // << initialize empty memory slots >> \\
@@ -105,7 +116,8 @@ class OS {
     }
   }
 
-  void executeProgram(ubyte[] program) {
+  void executeProgram(ubyte[] program, ExecutionEngine style) {
+    debug writeln("Execution Style: ", style);
     loadProgramIntoMemory(program);
     this.pc = 0;
     size_t opcode = 0;
@@ -116,9 +128,17 @@ class OS {
       // NEVER forget to track oldPC
       // bug caused by this took 2 hours to track, trace & find
       oldPC = this.pc;
-      // << get opcode -> get function pointer -> pass os reference & execute >> \\
-      opcode = cast(size_t) this.ram[this.pc];
-      dispatchTable[opcode](this);
+      // << check style >> \\
+      final switch (style) {      
+        case this.ExecutionEngine.FunctionPointerDispatchTable:
+          // << get opcode -> get function pointer -> pass os reference & execute >> \\
+          opcode = cast(size_t) this.ram[this.pc];
+          dispatchTable[opcode](this);
+          break;
+        case this.ExecutionEngine.SwitchTable:
+          executeViaSwitchTable(this);
+          break;
+      }
       // << @design update PC only if instruction didnt change it >> \\
       // << @safety this ensure we never incur "i forgot to update pc" bugs >> \\
       // << also provides a cleaner codebase >> \\
