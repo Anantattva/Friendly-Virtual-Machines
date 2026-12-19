@@ -4,6 +4,7 @@
 
 ![Architecture](https://img.shields.io/badge/Architecture-ARM64_Inspired-purple?style=for-the-badge&logo=arm)
 </div>
+
 A lightweight, high-performance register-based virtual machine, custom assembler, and interpreter written from scratch in **D**, designed and executed entirely inside **Termux**. 
 
 Inspired by ARM64 architectural patterns, this VM features an extensible Instruction Set Architecture (ISA), a robust two-pass symbol-resolving assembler, and a comprehensive benchmarking test suite comparing interpreter overhead directly against native compiled D code.
